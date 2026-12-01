@@ -44,8 +44,8 @@ uci commit cpufreq
 # --- 启用 KMS 服务器 ---
 uci batch << EOI
 set vlmcsd.config.enabled='1'
-set vlmcsd.config.auto_activate='1'
-set vlmcsd.config.internet_access='1'
+set vlmcsd.config.autoactivate='1'
+set vlmcsd.config.firewall='1'
 EOI
 uci commit vlmcsd
 
@@ -74,10 +74,6 @@ uci set system.@system[0].cronloglevel="9"
 uci commit system
 /etc/init.d/cron restart
 
-# --- OpenClash ---
-[ -f /usr/share/v2ray/geosite.dat ] && [ -d /etc/openclash ] && ln -sf /usr/share/v2ray/geosite.dat /etc/openclash/GeoSite.dat
-[ -f /usr/share/v2ray/geoip.dat ] && [ -d /etc/openclash ] && ln -sf /usr/share/v2ray/geoip.dat /etc/openclash/GeoIP.dat
-
 # --- V2rayA ---
 [ -d /usr/share/xray ] || mkdir -p /usr/share/xray
 [ -f /usr/share/v2ray/geoip.dat ] && ln -sf /usr/share/v2ray/geoip.dat /usr/share/xray/geoip.dat
@@ -103,10 +99,6 @@ opkg flag hold dnsmasq-full
 /etc/init.d/ttyd stop
 /etc/init.d/podman disable 2>/dev/null
 /etc/init.d/podman stop
-
-# --- openwr_release 写入编译日期 ---
-sed -i '/BUILD_DATE/d' /etc/openwrt_release
-echo "BUILD_DATE='build_date'" >> /etc/openwrt_release
 
 # --- 清除 LuCI 残留缓存 ---
 rm -rf /tmp/luci-modulecache

@@ -29,29 +29,25 @@ pushd ${wrtdir}
 git config core.filemode false # 忽略权限变更
 popd
 
-p "获取 distrib_revision"
-distrib_revision=$(grep 'DISTRIB_REVISION=' ${wrtdir}/package/lean/default-settings/files/zzz-default-settings | sed -E "s/.*'(.+)'.*/\1/")
-. set_env "distrib_revision" "${distrib_revision}"
-
 p "下载其它仓库"
 . set_env "otherdir" "${workdir}/other"
 clone master ${immortalwrt_luci_repo} ${otherdir}/imm_luci_ma &
 clone master ${immortalwrt_pkg_repo} ${otherdir}/imm_pkg_ma &
-clone master ${openwrt_pkg_repo} ${otherdir}/op_pkg_ma &
+clone openwrt-25.12 ${immortalwrt_pkg_repo} ${otherdir}/imm_pkg_25 &
 clone master ${v2ray_geodata_repo} ${otherdir}/v2ray_geodata &
 clone master ${openwrt_add_repo} ${otherdir}/openwrt-add &
 clone main ${podman_repo} ${otherdir}/podman &
-clone 25.12 ${yaof_repo} ${otherdir}/yaof &
 wait && sync
 
 p "一些调整"
 p "修改 IP ( 192.168.1.99 )"
 sed -i "/lan) ipad=\${ipaddr:-/s/\${ipaddr:-\"[^\"]*\"}/\${ipaddr:-\"192.168.1.99\"}/" ${wrtdir}/package/base-files/*/bin/config_generate
-p "针对 N1 的编译优化"
+p "编译优化"
 sed -i 's/Os/O2/g' ${wrtdir}/include/target.mk
-sed -i 's/-mcpu=cortex-a53/&+crypto+crc -fpredictive-commoning -ftree-partial-pre -floop-interchange -fschedule-insns -fsched-pressure -ftree-vectorize -fvect-cost-model=cheap -mno-outline-atomics -fweb -frename-registers -fno-plt/' ${wrtdir}/include/target.mk
 p "禁用 WIFI"
 sed -i "s/disabled='0'/disabled='1'/g" ${wrtdir}/package/kernel/mac80211/files/lib/wifi/mac80211.sh
+p "luci-theme-design"
+sed -i 's/luci-theme-design //' ${wrtdir}/include/target.mk
 
 
 p ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
@@ -136,9 +132,9 @@ fs.file-max = 65535
 
 
 p "调整刷机脚本"
-patch -p1 < ${ffdir}/scripts/lede/custom_target_amlogic_scripts.patch
-mkdir -p ./target/linux/amlogic/mesongx/base-files/usr
-mv -f ./target/linux/amlogic/mesongx/base-files/root ./target/linux/amlogic/mesongx/base-files/usr/sbin
+rm -rf ./target/linux/amlogic/mesongx/base-files/root
+mkdir -p ./target/linux/amlogic/mesongx/base-files/usr/sbin
+cp -f ${ffdir}/scripts/lede/install-to-emmc.sh ./target/linux/amlogic/mesongx/base-files/usr/sbin/install-to-emmc.sh
 
 p "调整 default-settings"
 sed -i '/services/d' ./package/lean/default-settings/files/zzz-default-settings
@@ -149,21 +145,14 @@ rm -rf ./feeds/packages/lang/node
 clone packages-24.10 ${node_repo} ./feeds/packages/lang/node
 p "golang"
 rm -rf ./feeds/packages/lang/golang
-clone 26.x ${golang_repo} ./feeds/packages/lang/golang
+clone 27.x ${golang_repo} ./feeds/packages/lang/golang
 p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
-cp -rf ${otherdir}/openwrt-add/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
-
-p "mount cgroupv2"
-pushd feeds/packages
-patch -p1 < ${otherdir}/yaof/PATCH/pkgs/cgroupfs-mount/0001-fix-cgroupfs-mount.patch
-popd
-mkdir -p ./feeds/packages/utils/cgroupfs-mount/patches
-cp -f ${otherdir}/yaof/PATCH/pkgs/cgroupfs-mount/90* ./feeds/packages/utils/cgroupfs-mount/patches/
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
 
 p "替换 sing-box"
-rm -rf ./feeds/packages/net/sing-box
-cp -rf ${otherdir}/op_pkg_ma/net/sing-box ./feeds/packages/net/sing-box
+rm -rf ./feeds/packages/net/sing-box/*
+wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
 p "v2rayA"
 rm -rf ./feeds/luci/applications/luci-app-v2raya ./feeds/packages/net/v2raya
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-v2raya ./feeds/luci/applications/luci-app-v2raya
@@ -171,28 +160,28 @@ cp -rf ${otherdir}/imm_pkg_ma/net/v2raya ./feeds/packages/net/v2raya
 p "Passwall & OpenWrt-momo"
 rm -rf ./feeds/luci/applications/luci-app-passwall
 rm -rf ./feeds/packages/net/{chinadns-ng,dns2socks,dns2tcp,geoview,hysteria,microsocks,pdnsd-alt,tcping,trojan,xray-core}
-cp -rf ${otherdir}/openwrt-add/openwrt_helloworld ./package/add/
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld ./package/add/
 rm -rf ./package/add/openwrt_helloworld/{v2ray-geodata,luci-app-ssr-plus}
 sed -i '/select PACKAGE_geoview/{n;s/default n/default y/;}' ./package/add/openwrt_helloworld/luci-app-passwall/Makefile
 sed -i '/#dde2ff/d;/#2c323c/d' ./package/add/openwrt_helloworld/luci-app-passwall/luasrc/view/passwall/global/status.htm
 p "OpenWrt-nikki"
-rm -rf ./feeds/luci/applications/luci-app-nikki ./feeds/packages/net/nikki
+rm -rf ./feeds/luci/applications/luci-app-nikki ./feeds/packages/net/nikki ./feeds/packages/net/mihomo
 rm -rf ./package/add/openwrt_helloworld/{mihomo-alpha,mihomo-meta}
-cp -rf ${otherdir}/openwrt-add/OpenWrt-mihomo ./package/add/luci-app-nikki
+cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
 rm -rf ./package/add/luci-app-nikki/mihomo-alpha
 sed -i '/mihomo-alpha/d' ./package/add/luci-app-nikki/mihomo-meta/Makefile
 
 p "MosDNS"
 rm -rf ./feeds/luci/applications/luci-app-mosdns ./feeds/packages/utils/v2dat
 rm -rf ./feeds/packages/net/{mosdns,v2ray-geodata}
-cp -rf ${otherdir}/openwrt-add/luci-app-mosdns ./package/add/luci-app-mosdns
+cp -rf ${otherdir}/openwrt-add/apps/luci-app-mosdns ./package/add/luci-app-mosdns
 cp -rf ${otherdir}/v2ray_geodata ./package/add/v2ray-geodata
 
 p "Nlbw 带宽监控"
 sed -i 's/services/network/g' ./feeds/luci/applications/luci-app-nlbwmon/root/usr/share/luci/menu.d/luci-app-nlbwmon.json
 sed -i 's/services/network/g' ./feeds/luci/applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js
 p "Bandix 流量监控"
-cp -rf ${otherdir}/openwrt-add/{openwrt-bandix,luci-app-bandix} ./package/add/
+cp -rf ${otherdir}/openwrt-add/apps/{openwrt-bandix,luci-app-bandix} ./package/add/
 p "终端 TTYD"
 sed -i 's/services/system/g' ./feeds/luci/applications/luci-app-ttyd/root/usr/share/luci/menu.d/luci-app-ttyd.json
 
@@ -202,33 +191,37 @@ sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/reso
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
 rm -rf ./feeds/packages/utils/podman
-cp -rf ${otherdir}/imm_pkg_ma/utils/podman ./feeds/packages/utils/podman
+cp -rf ${otherdir}/imm_pkg_25/utils/podman ./feeds/packages/utils/podman
 rm -rf ./feeds/packages/utils/crun
-cp -rf ${otherdir}/imm_pkg_ma/utils/crun ./feeds/packages/utils/crun
-cp -rf ${otherdir}/imm_pkg_ma/net/aardvark-dns ./package/add/
+cp -rf ${otherdir}/imm_pkg_25/utils/crun ./feeds/packages/utils/crun
+cp -rf ${otherdir}/imm_pkg_25/net/aardvark-dns ./package/add/
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/aardvark-dns/Makefile
-cp -rf ${otherdir}/imm_pkg_ma/net/netavark ./package/add/
+cp -rf ${otherdir}/imm_pkg_25/net/netavark ./package/add/
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/netavark/Makefile
 
 p "Filebrowser 文件管理器"
 rm -rf ./feeds/luci/applications/luci-app-filebrowser-go ./feeds/packages/utils/filebrowser
-cp -rf ${otherdir}/openwrt-add/openwrt_pkgs/{filebrowser,luci-app-filebrowser-go} ./package/add/
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{filebrowser,luci-app-filebrowser-go} ./package/add/
 p "Samba4 网络共享"
 sed -i 's/nas/services/g' ./feeds/luci/applications/luci-app-samba4/root/usr/share/luci/menu.d/luci-app-samba4.json
+p "FTP 服务器"
+sed -i -e 's/nas/services/g' -e 's/NAS/Services/g' ./feeds/luci/applications/luci-app-vsftpd/luasrc/controller/vsftpd.lua
+sed -i 's/nas/services/g' ./feeds/luci/applications/luci-app-vsftpd/luasrc/model/cbi/vsftpd/{item.lua,users.lua}
 p "硬盘休眠"
 sed -i 's/nas/services/g' ./feeds/luci/applications/luci-app-hd-idle/root/usr/share/luci/menu.d/luci-app-hd-idle.json
 
 
 p "复制自定义文件目录"
-cp -rf ${ffdir}/patch/files ./files
+cp -rf ${ffdir}/files ./files
 mkdir -p ./files/etc/uci-defaults
-cp -f ${ffdir}/scripts/lede/zzz-default-settings ./files/etc/uci-defaults/ && \
-sed -i "s/build_date/${build_date}/g" ./files/etc/uci-defaults/zzz-default-settings
+cp -f ${ffdir}/scripts/lede/zzz-default-settings ./files/etc/uci-defaults/
 p "写入 banner"
-length=$((${#distrib_revision} + ${#build_date} + 12))
-for ((i=0; i<length; i++)); do echo -n "-" >> ./files/etc/banner; done && echo "" >> ./files/etc/banner
-echo -e " \033[7m LEDE \033[0m ${distrib_revision} @ ${build_date}" >> ./files/etc/banner
-for ((i=0; i<length; i++)); do echo -n "-" >> ./files/etc/banner; done && echo "" >> ./files/etc/banner
+cat << EOF > ./files/etc/banner
+
+ Welcome to LEDE !
+https://github.com/ffuqiangg/build_openwrt
+
+EOF
 
 
 p "清理临时文件"

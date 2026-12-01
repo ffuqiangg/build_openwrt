@@ -41,21 +41,16 @@ p "下载其它仓库"
 . set_env "otherdir" "${workdir}/other"
 clone master ${immortalwrt_luci_repo} ${otherdir}/imm_luci_ma &
 clone master ${immortalwrt_pkg_repo} ${otherdir}/imm_pkg_ma &
-clone master ${openwrt_pkg_repo} ${otherdir}/op_pkg_ma &
 clone master ${v2ray_geodata_repo} ${otherdir}/v2ray_geodata &
 clone main ${podman_repo} ${otherdir}/podman &
 clone openwrt-25.12 ${autocore_arm_repo} ${otherdir}/autocore-arm &
 clone master ${openwrt_add_repo} ${otherdir}/openwrt-add &
 clone main ${amlogic_repo} ${otherdir}/amlogic &
-clone 25.12 ${yaof_repo} ${otherdir}/yaof &
 wait && sync
 
 p "一些调整"
-# p "修改 IP ( 192.168.1.99 )"
-# sed -i 's/192.168.1.1/192.168.1.99/g' ${wrtdir}/package/base-files/files/bin/config_generate
 p "编译优化"
 sed -i 's/Os/O2/g' ${wrtdir}/include/target.mk
-sed -i 's/-mcpu=cortex-a53/&+crypto+crc -fpredictive-commoning -ftree-partial-pre -floop-interchange -fschedule-insns -fsched-pressure -ftree-vectorize -fvect-cost-model=cheap -mno-outline-atomics -fweb -frename-registers -fno-plt/' ${wrtdir}/include/target.mk
 p "删除 apk 提示"
 rm -f ${wrtdir}/package/base-files/files/etc/profile.d/apk-cheatsheet.sh
 
@@ -79,7 +74,7 @@ p "更新 Feeds"
 
 
 p "卸载无法编译的包"
-./scripts/feeds uninstall onionshare-cli luci-app-mjpg-streamer || true
+./scripts/feeds uninstall luci-app-weechat luci-app-tailscale-community prosody tailscale telegraf || true
 p "luci-app-attendedsysupgrade"
 sed -i '/luci-app-attendedsysupgrade/d' ./feeds/luci/collections/luci-nginx/Makefile
 
@@ -162,14 +157,10 @@ rm -rf ./feeds/packages/lang/node
 clone packages-24.10 ${node_repo} ./feeds/packages/lang/node
 p "golang"
 rm -rf ./feeds/packages/lang/golang
-clone 26.x ${golang_repo} ./feeds/packages/lang/golang
+clone 27.x ${golang_repo} ./feeds/packages/lang/golang
 p "rust"
 rm -rf ./feeds/packages/lang/rust
 clone main ${rust_repo} ./feeds/packages/lang/rust
-
-# p "mount cgroupv2"
-# mkdir -p ./feeds/packages/utils/cgroupfs-mount/patches
-# cp -f ${otherdir}/yaof/PATCH/pkgs/cgroupfs-mount/90* ./feeds/packages/utils/cgroupfs-mount/patches/
 
 p "IP/MAC 绑定"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-arpbind ./package/add/luci-app-arpbind
@@ -181,8 +172,8 @@ rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
 
 p "替换 sing-box"
-rm -rf ./feeds/packages/net/sing-box
-cp -rf ${otherdir}/op_pkg_ma/net/sing-box ./feeds/packages/net/sing-box
+rm -rf ./feeds/packages/net/sing-box/*
+wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
 p "v2rayA"
 rm -rf ./feeds/luci/applications/luci-app-v2raya ./feeds/packages/net/v2raya
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-v2raya ./feeds/luci/applications/luci-app-v2raya
@@ -209,8 +200,6 @@ cp -rf ${otherdir}/podman ./package/luci-app-podman
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
-rm -rf ./feeds/packages/utils/podman
-cp -rf ${otherdir}/imm_pkg_ma/utils/podman ./feeds/packages/utils/podman
 p "Diskman 磁盘管理"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-diskman ./package/add/luci-app-diskman
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-diskman/Makefile
@@ -247,15 +236,16 @@ rm -f profiles.json
 
 
 p "复制自定义文件目录"
-cp -rf ${ffdir}/patch/files ./files
+cp -rf ${ffdir}/files ./files
 mkdir -p ./files/etc/uci-defaults
-cp -f ${ffdir}/scripts/openwrt/zzz-default-settings ./files/etc/uci-defaults/ && \
-sed -i "s/build_date/${build_date}/g" ./files/etc/uci-defaults/zzz-default-settings
+cp -f ${ffdir}/scripts/openwrt/zzz-default-settings ./files/etc/uci-defaults/
 p "写入 banner"
-length=$((${#latest_release} + ${#build_date} + 15))
-for ((i=0; i<length; i++)); do echo -n "-" >> ./files/etc/banner; done && echo "" >> ./files/etc/banner
-echo -e " \033[7m OpenWrt \033[0m ${latest_release} @ ${build_date}" >> ./files/etc/banner
-for ((i=0; i<length; i++)); do echo -n "-" >> ./files/etc/banner; done && echo "" >> ./files/etc/banner
+cat << EOF > ./files/etc/banner
+
+ Welcome to OpenWrt !
+https://github.com/ffuqiangg/build_openwrt
+
+EOF
 
 
 p "清理临时文件"

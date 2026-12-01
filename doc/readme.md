@@ -13,7 +13,7 @@
 > - 启用方法 : 在 `系统 -> 启动项` 页面 `启用` + `启动` 对应服务。
 > - 首次启动 podman 务必在 `luci-app-podman -> 网络` 页检查初始化状态，出现 ❌ 则点击该符号完成初始化配置。
 
-##
+---
 
 ### 1. 🛠️ 安装前准备：调整分区空间
 
@@ -86,7 +86,7 @@ echo -e "y\n" | install-to-emmc.sh
 | passwall | ✅ | 可选 | 老牌科学插件，功能完善。使用 xray / sing-box 核心可一定程度配置分流。 | [Github](https://github.com/Openwrt-Passwall/openwrt-passwall) |
 | nikki | ✅ | mihomo | 通过 LuCI 可进行极细致的调整，但分流规则的调整不够灵活。 | [Wiki](https://github.com/nikkinikki-org/OpenWrt-nikki/wiki) |
 | momo | ✅ | sing-box | 插件需要按特定要求修改配置文件，适合搭配订阅转换服务使用。 | [Wiki](https://github.com/nikkinikki-org/OpenWrt-momo/wiki) |
-| homeproxy | ✅ | sing-box | 无 Web 面板，优点是无需 sing-box 订阅。适合使用大陆白名单模式的用户。 | [Github](https://github.com/immortalwrt/homeproxy) |
 | V2rayA | ✅ | xray | 通过专用的 RoutingA 语言可自由配置 DNS 和路由规则。 | [Docs](https://v2raya.org/docs/prologue/introduction/) |
-| sing-box 脚本 | ❌ | sing-box | 用于裸核 sing-box 的脚本。在原版基础上增加了多订阅合并功能。 | [Docs](sing-box.md) [Wiki](https://sing-box.sagernet.org/zh/) |
-| mihomo 脚本 | ✅ | mihomo | 裸核 mihomo 启动器，原汁原味的 mihomo 体验。 | [Docs](mihomo.md) [Wiki](https://wiki.metacubex.one) |
+| sing-box 脚本 | ❌ | sing-box | 用于裸核 sing-box 的脚本。在原版基础上增加了多订阅合并功能。 | [Docs](https://github.com/ffuqiangg/openwrt-script/blob/main/sing-box/readme.md) [Wiki](https://sing-box.sagernet.org/zh/) |
+| mihomo 脚本 | ✅ | mihomo | 裸核 mihomo 启动器，原汁原味的 mihomo 体验。 | [Docs](https://github.com/ffuqiangg/openwrt-script/blob/main/mihomo/readme.md) [Wiki](https://wiki.metacubex.one) |
+| tunbox 脚本 | ✅ | sing-box | TUN 模式裸核 sing-box 脚本，支持多订阅合并，订阅转换等。 | [Docs](https://github.com/ffuqiangg/openwrt-script/blob/main/tunbox/readme.md) [Wiki](https://sing-box.sagernet.org/zh/) |
