@@ -216,12 +216,10 @@ cp -rf ${ffdir}/files ./files
 mkdir -p ./files/etc/uci-defaults
 cp -f ${ffdir}/scripts/lede/zzz-default-settings ./files/etc/uci-defaults/
 p "写入 banner"
-cat << EOF > ./files/etc/banner
-
- Welcome to LEDE !
+echo -e "
+ Welcome to \033[36mLEDE\033[0m !
 https://github.com/ffuqiangg/build_openwrt
-
-EOF
+" > ./files/etc/bannerOF
 
 
 p "清理临时文件"

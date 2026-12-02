@@ -242,12 +242,10 @@ cp -rf ${ffdir}/files ./files
 mkdir -p ./files/etc/uci-defaults
 cp -f ${ffdir}/scripts/istoreos/zzz-default-settings ./files/etc/uci-defaults/
 p "写入 banner"
-cat << EOF > ./files/etc/banner
-
- Welcome to iStoreOS !
+echo -e "
+ Welcome to \033[36miStoreOS\033[0m !
 https://github.com/ffuqiangg/build_openwrt
-
-EOF
+" > ./files/etc/banner
 
 
 p "清理临时文件"
