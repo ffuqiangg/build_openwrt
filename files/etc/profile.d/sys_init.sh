@@ -49,22 +49,6 @@ mkdirg ()
     cd "$1"
 }
 
-# --- 返回 N 级目录 ---
-up ()
-{
-    local d=""
-    limit=$1
-    for ((i=1 ; i <= limit ; i++))
-        do
-            d=$d/..
-        done
-    d=$(echo $d | sed 's/^\///')
-    if [ -z "$d" ]; then
-        d=..
-    fi
-    cd $d
-}
-
 # --- 匹配命令历史 ---
 bind '"\e[A": history-search-backward'
 bind '"\e[B": history-search-forward'
