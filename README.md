@@ -1,15 +1,16 @@
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/6efc6401-c9f7-46e5-91a7-2c956fe3261c" alt="logo" width="768" />
-</p>
+<div align="center">
 
-<p align="center">本项目用于编译斐讯 N1 使用的 OpenWrt , ImmortalWrt , LEDE , iStoreOS 固件</p>
+<img src="https://github.com/user-attachments/assets/6efc6401-c9f7-46e5-91a7-2c956fe3261c" alt="logo" width="768" />
 
-<p align="center">
-  <a href="https://github.com/ffuqiangg/build_openwrt/stargazers"><img src="https://img.shields.io/github/stars/ffuqiangg/build_openwrt?color=8fa3bc&style=flat-square"/></a>
-  <a href="https://github.com/ffuqiangg/build_openwrt/releases"><img src="https://img.shields.io/github/downloads/ffuqiangg/build_openwrt/total?color=2c9678&style=flat-square"/></a>
-  <a href="https://github.com/ffuqiangg/build_openwrt/releases/latest"><img src="https://img.shields.io/github/v/release/ffuqiangg/build_openwrt?color=2775b6&style=flat-square"/></a>
-  <a href="https://t.me/zhenzhushan"><img src="https://img.shields.io/badge/Follow-blue?color=813c85&logo=telegram&logoColor=white&style=flat-square"/></a>
-</p>
+本项目用于编译斐讯 N1 使用的 OpenWrt , ImmortalWrt , LEDE , iStoreOS 固件
+
+[![Stars](https://img.shields.io/github/stars/ffuqiangg/build_openwrt?color=8fa3bc&style=flat-square)](https://github.com/ffuqiangg/build_openwrt/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/ffuqiangg/build_openwrt/total?color=2c9678&style=flat-square)](https://github.com/ffuqiangg/build_openwrt/releases)
+[![Release](https://img.shields.io/github/v/release/ffuqiangg/build_openwrt?color=2775b6&style=flat-square)](https://github.com/ffuqiangg/build_openwrt/releases/latest)
+[![Telegram](https://img.shields.io/badge/Follow-blue?color=813c85&logo=telegram&logoColor=white&style=flat-square)](https://t.me/zhenzhushan)
+
+</div>
+
 
 ---
 
