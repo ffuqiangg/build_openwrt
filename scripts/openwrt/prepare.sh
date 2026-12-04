@@ -147,9 +147,7 @@ fs.file-max = 65535
 
 " >> ./package/base-files/files/etc/sysctl.d/10-default.conf
 p "NETKIT"
-echo '
-CONFIG_NETKIT=y
-' >> ./target/linux/generic/config-${current_version}
+sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_version}
 
 
 p "node"

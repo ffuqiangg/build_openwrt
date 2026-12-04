@@ -129,6 +129,8 @@ net.ipv4.tcp_collapse_max_bytes = 5242880
 fs.file-max = 65535
 
 " >> ./package/base-files/files/etc/sysctl.d/10-default.conf
+p "NETKIT"
+sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-6.18
 
 
 p "调整刷机脚本"
