@@ -22,7 +22,6 @@
 - 插件：PassWall，v2rayA，Nikki，Momo，MosDNS，硬盘休眠，KMS，FileBrowser，Frpc，网络共享，Podman，UPNP，Bandix 流量监控。
 - ImmortalWrt，OpenWrt 固件经过特殊优化可避免安装 kmod 内核模块时出现 pkg_hash 错误。
 - iStoreOS 固件相对于其官方固件仅保留插件商店，可以看作包含 iStore 插件商店的原版 OpenWrt 固件。
-- 固件对一些命令进行了简化，如解压 .gz 文件 `ungz`，设置可执行权限 `mx`，创建并进入目录 `mkdirg` 等，详情可查看 `/etc/profile.d/sys_init.sh` 文件。
 - 在终端里输入命令起始部分再通过键盘 <kbd>▲</kbd> <kbd>▼</kbd> 可以匹配执行过的历史命令快速输入。
 - 固件刷机方法见 ⌈ [Phicomm N1 固件安装与使用指南](doc/readme.md) ⌋ 。
 
