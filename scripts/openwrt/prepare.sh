@@ -237,11 +237,8 @@ p "复制自定义文件目录"
 cp -rf ${ffdir}/files ./files
 mkdir -p ./files/etc/uci-defaults
 cp -f ${ffdir}/scripts/openwrt/zzz-default-settings ./files/etc/uci-defaults/
-p "写入 banner"
-echo -e "
- Welcome to \033[36mOpenWrt\033[0m !
-https://github.com/ffuqiangg/build_openwrt
-" > ./files/etc/banner
+p "banner"
+sed -i 's/@WRT_DISTRIB@/OpenWrt/g' ./files/etc/banner
 
 
 p "清理临时文件"
