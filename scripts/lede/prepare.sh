@@ -29,6 +29,9 @@ pushd ${wrtdir}
 git config core.filemode false # 忽略权限变更
 popd
 
+version_number=$(date +%y.%-m.%-d)
+. set_env "version_number" "R${version_number}"
+
 p "下载其它仓库"
 . set_env "otherdir" "${workdir}/other"
 clone master ${immortalwrt_luci_repo} ${otherdir}/imm_luci_ma &
