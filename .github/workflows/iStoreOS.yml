@@ -121,7 +121,7 @@ jobs:
         d '
           p "重新打包固件"
           cd ${workdir}/artifact/
-          7z a -tzip N1-iStoreOS-${latest_release}-${build_date}-sfs.zip *n1*squashfs*
+          7z a -tzip N1-iStoreOS-${version_number}-${build_date}-sfs.zip *n1*squashfs*
         '
 
         p "打印剩余空间"

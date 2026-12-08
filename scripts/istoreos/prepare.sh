@@ -29,6 +29,9 @@ pushd ${wrtdir}
 git config core.filemode false # 忽略权限变更
 popd
 
+version_number=$(grep "VERSION_NUMBER:=" ${wrtdir}/include/version.mk | tail -n 1 | sed 's/.*,//;s/)//')
+. set_env "version_number" "${version_number}"
+
 p "下载其它仓库"
 . set_env "otherdir" "${workdir}/other"
 clone master ${immortalwrt_repo} ${otherdir}/immortalwrt &
