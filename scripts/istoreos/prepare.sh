@@ -247,7 +247,7 @@ cp -rf ${ffdir}/files ./files
 mkdir -p ./files/etc/uci-defaults
 cp -f ${ffdir}/scripts/istoreos/zzz-default-settings ./files/etc/uci-defaults/
 p "banner"
-sed -i 's/@WRT_DISTRIB@/iSoreOS/g' ./files/etc/banner
+sed -i 's/@WRT_DISTRIB@/iStoreOS/g' ./files/etc/banner
 
 
 p "清理临时文件"
