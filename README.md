@@ -19,7 +19,7 @@
 - 由于仓库的代码大部分时间都处于不可用的状态，所以并不建议 fork 使用。除非能够自行排查和修复错误。
 - ImmortalWrt，OpenWrt 固件由 Armbian 内核打包制作，LEDE 及 iStoreOS 为原生编译。
 - 默认 IP：192.168.1.99， 默认密码：password 。
-- 插件：PassWall，v2rayA，Nikki，Momo，MosDNS，硬盘休眠，KMS，FileBrowser，Frpc，网络共享，Podman，UPNP，Bandix 流量监控。
+- 插件：PassWall，v2rayA，Nikki，Momo，MosDNS，硬盘休眠，KMS，FileBrowser，Frpc，网络共享，Podman，UPNP，Bandix 流量监控，定时重启。
 - ImmortalWrt，OpenWrt 固件经过特殊优化可避免安装 kmod 内核模块时出现 pkg_hash 错误。
 - iStoreOS 固件相对于其官方固件仅保留插件商店，可以看作包含 iStore 插件商店的原版 OpenWrt 固件。
 - 在终端里输入命令起始部分再通过键盘 <kbd>▲</kbd> <kbd>▼</kbd> 可以匹配执行过的历史命令快速输入。

@@ -228,7 +228,7 @@ p "Filebrowser 文件管理器"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{filebrowser,luci-app-filebrowser-go} ./package/add/
 p "KMS 服务器"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{luci-app-vlmcsd,vlmcsd} ./package/add/
-p "自动重启 AutoReboot"
+p "定时重启 AutoReboot"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/luci-app-autoreboot ./package/add/luci-app-autoreboot
 
 p "Nlbw 带宽监控"
