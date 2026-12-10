@@ -51,6 +51,8 @@ p "禁用 WIFI"
 sed -i "s/disabled='0'/disabled='1'/g" ${wrtdir}/package/kernel/mac80211/files/lib/wifi/mac80211.sh
 p "luci-theme-design"
 sed -i 's/luci-theme-design //' ${wrtdir}/include/target.mk
+p "修复温度显示"
+sed -i '/CONFIG_SENSORS_ARM_SCPI/c\CONFIG_SENSORS_ARM_SCPI=y' ${wrtdir}/target/linux/amlogic/mesongx/config-6.18
 
 
 p ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
