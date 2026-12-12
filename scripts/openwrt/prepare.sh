@@ -212,6 +212,8 @@ p "KMS 服务器"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-vlmcsd ./package/add/
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-vlmcsd/Makefile
 cp -rf ${otherdir}/imm_pkg_ma/net/vlmcsd ./package/add/
+p "定时重启 AutoReboot"
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/luci-app-autoreboot ./package/add/luci-app-autoreboot
 
 p "Nlbw 带宽监控"
 sed -i 's/services/network/g' ./package/feeds/luci/luci-app-nlbwmon/root/usr/share/luci/menu.d/luci-app-nlbwmon.json
