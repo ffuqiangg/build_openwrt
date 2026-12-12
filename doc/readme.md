@@ -17,12 +17,12 @@
 
 ### 1. 🛠️ 安装前准备：调整分区空间
 
-在写入 EMMC 前，你可以根据需求调整系统分区大小 (默认 1G) 。  
+在写入 EMMC 前，你可以根据需求调整 overlay / 系统分区大小 ( LEDE / iStoreOS 默认 1G ，ImmortalWrt / OpenWrt 默认 1500M ) 。  
 注意 : 增大系统分区会相应压缩 podman 的可用空间。如无需调整，请跳过此步。
 
 1. **ImmortalWrt / OpenWrt** ：将 `NUM` 修改为所需大小 (单位 MiB)
 ```bash
-sed -i "/^ROOT/s/1024/NUM/g" /usr/sbin/openwrt-install-amlogic
+sed -i "/^ROOT/s/1500/NUM/g" /usr/sbin/openwrt-install-amlogic
 ```
 
 2. **LEDE / iStoreOS** ：将 `NUM` 修改为所需大小 (单位 MiB)
