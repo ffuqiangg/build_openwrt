@@ -156,6 +156,8 @@ clone 27.x ${golang_repo} ./feeds/packages/lang/golang
 p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
+p "修复 nginx"
+sed -i 's/ (<2)//g' ./feeds/packages/net/nginx/Makefile
 
 p "替换 sing-box"
 rm -rf ./feeds/packages/net/sing-box/*
