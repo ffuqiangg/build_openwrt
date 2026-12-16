@@ -8,7 +8,7 @@ uci set luci.main.lang=auto
 uci commit luci
 
 # --- 自动挂载 ---
-uci set fstab.@global[0].anon_mount=1
+uci set fstab.@global[0].anon_mount='1'
 uci commit fstab
 
 # --- 时区 ---

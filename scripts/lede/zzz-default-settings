@@ -8,7 +8,7 @@ uci set dropbear.@dropbear[0].Interface='lan'
 uci commit dropbear
 
 # --- 自动挂载 ---
-uci set fstab.@global[0].anon_mount=1
+uci set fstab.@global[0].anon_mount='1'
 uci commit fstab
 
 # --- nginx 设置 ---
