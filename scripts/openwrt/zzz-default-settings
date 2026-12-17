@@ -85,6 +85,10 @@ uci commit system
 [ -d /usr/share/xray ] || mkdir -p /usr/share/xray
 [ -f /usr/share/v2ray/geoip.dat ] && ln -sf /usr/share/v2ray/geoip.dat /usr/share/xray/geoip.dat
 [ -f /usr/share/v2ray/geosite.dat ] && ln -sf /usr/share/v2ray/geosite.dat /usr/share/xray/geosite.dat
+uci del v2raya.config.log_disable_timestamp
+uci set v2raya.config.nftables_support='on'
+uci set v2raya.config.log_level='error'
+uci commit v2raya
 
 # --- Podman ---
 sed -i '/firewall_driver/c\firewall_driver = "nftables"' /etc/containers/containers.conf
