@@ -47,18 +47,18 @@ function get_emmcs() {
 	local bootdisk=$1
 
 	index=1
-    for disk in `cd /sys/block && ls | grep '^mmcblk' | grep -Ev 'mmcblk\d+boot\d+'`; do
-        [[ "$bootdisk" = "$disk" ]] && continue
-        [ -b /dev/$disk ] && [ "`cat /sys/block/$disk/size`" -gt 0 ] || continue
-        local diskinfo="`parted -ms "/dev/$disk" unit GiB print 2>/dev/null | grep -m1 "^/dev/$disk:"`"
-        [ -z "$diskinfo" ] && continue
-        local size="`echo "$diskinfo" | cut -d: -f2`"
+	for disk in `cd /sys/block && ls | grep '^mmcblk' | grep -Ev 'mmcblk\d+boot\d+'`; do
+		[[ "$bootdisk" = "$disk" ]] && continue
+		[ -b /dev/$disk ] && [ "`cat /sys/block/$disk/size`" -gt 0 ] || continue
+		local diskinfo="`parted -ms "/dev/$disk" unit GiB print 2>/dev/null | grep -m1 "^/dev/$disk:"`"
+		[ -z "$diskinfo" ] && continue
+		local size="`echo "$diskinfo" | cut -d: -f2`"
 		# check disk greater than 2.8GB
-        [ $(( `echo "${size%%GiB}" | sed 's/\.\(.\).*/ * 10 + \1/'` )) -ge 28 ] || continue
-        local model="`echo "$diskinfo" | cut -d: -f7 | sed 's/"/_/g'`"
-        disks="${disks}$index. $disk $size \"$model\"$NEWLINE"
+		[ $(( `echo "${size%%GiB}" | sed 's/\.\(.\).*/ * 10 + \1/'` )) -ge 28 ] || continue
+		local model="`echo "$diskinfo" | cut -d: -f7 | sed 's/"/_/g'`"
+		disks="${disks}$index. $disk $size \"$model\"$NEWLINE"
 		index=$(($index + 1))
-    done
+	done
 	echo "$disks"
 	return 0
 }
@@ -75,7 +75,7 @@ function get_emmc() {
 	if [ "$count" -gt 1 ]; then
 		while true; do
 			echo "Found these eMMC devices:"
-			echo "Index.  device  size  model"
+			echo "Index.  device  size	model"
 			echo "$emmcs"
 			echo -n "Select a disk to install (input index then press Enter): "
 			read index || {
@@ -91,7 +91,7 @@ function get_emmc() {
 		done
 	else
 		echo "Found eMMC device:"
-		echo "Index.  device  size  model"
+		echo "Index.  device  size	model"
 		echo "$emmcs"
 		index=1
 	fi
