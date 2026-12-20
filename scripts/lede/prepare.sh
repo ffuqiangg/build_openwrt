@@ -49,8 +49,9 @@ p "编译优化"
 sed -i 's/Os/O2/g' ${wrtdir}/include/target.mk
 p "禁用 WIFI"
 sed -i "s/disabled='0'/disabled='1'/g" ${wrtdir}/package/kernel/mac80211/files/lib/wifi/mac80211.sh
-p "luci-theme-design"
+p "luci-theme-design & turboacc"
 sed -i 's/luci-theme-design luci-app-design-config //' ${wrtdir}/include/target.mk
+sed -i 's/luci-app-turboacc //' ${wrtdir}/include/target.mk
 p "修复温度显示"
 sed -i '/CONFIG_SENSORS_ARM_SCPI/c\CONFIG_SENSORS_ARM_SCPI=y' ${wrtdir}/target/linux/amlogic/mesongx/config-6.18
 
