@@ -147,16 +147,6 @@ sed -i 'N;/\n.*commit dockerd/!P;D' ./package/istoreos-files/files/etc/uci-defau
 sed -i '/commit dockerd/{N;d;}' ./package/istoreos-files/files/etc/uci-defaults/09_istoreos
 
 
-p "node"
-rm -rf ./feeds/packages/lang/node
-clone packages-24.10 ${node_repo} ./feeds/packages/lang/node
-p "golang"
-rm -rf ./feeds/packages/lang/golang
-clone 27.x ${golang_repo} ./feeds/packages/lang/golang
-p "rust"
-rm -rf ./feeds/packages/lang/rust
-clone main ${rust_repo} ./feeds/packages/lang/rust
-
 p "Autocore"
 cp -rf ${otherdir}/autocore-arm ./package/add/autocore
 p "Coremark"

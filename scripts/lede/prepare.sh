@@ -132,12 +132,6 @@ p "调整 default-settings"
 sed -i '/services/d' ./package/lean/default-settings/files/zzz-default-settings
 
 
-p "node"
-rm -rf ./feeds/packages/lang/node
-clone packages-24.10 ${node_repo} ./feeds/packages/lang/node
-p "golang"
-rm -rf ./feeds/packages/lang/golang
-clone 27.x ${golang_repo} ./feeds/packages/lang/golang
 p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
