@@ -65,8 +65,6 @@ cd ${wrtdir}
 
 p "更新 feeds"
 ./scripts/feeds update -a
-
-p "安装 feeds"
 ./scripts/feeds install -a
 
 
