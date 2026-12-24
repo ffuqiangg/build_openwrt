@@ -80,8 +80,8 @@ p "更新 Feeds"
 
 p "规范 Makefile 版本号"
 sed -i 's/PKG_RELEASE:=\$(AUTORELEASE)/PKG_RELEASE:=1/' ./package/boot/uboot-amlogic-prebuilt/Makefile
-p "卸载无法编译的包"
-./scripts/feeds uninstall luci-app-weechat luci-app-tailscale-community luci-app-baidupcs-web prosody tailscale telegraf  || true
+# p "卸载无法编译的包"
+# ./scripts/feeds uninstall luci-app-weechat luci-app-tailscale-community luci-app-baidupcs-web prosody tailscale telegraf  || true
 
 
 p "应用自定义修改"
