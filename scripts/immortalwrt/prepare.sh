@@ -61,8 +61,8 @@ p "进入编译目录 ${wrtdir}"
 cd ${wrtdir}
 
 p "更新 Feeds"
-./scripts/feeds update -f -a
-./scripts/feeds install -f -a
+./scripts/feeds update -a
+./scripts/feeds install -a
 
 
 p "luci-app-attendedsysupgrade"

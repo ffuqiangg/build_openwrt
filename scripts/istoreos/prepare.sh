@@ -74,8 +74,8 @@ cd ${wrtdir}
 
 
 p "更新 Feeds"
-./scripts/feeds update -f -a
-./scripts/feeds install -f -a
+./scripts/feeds update -a
+./scripts/feeds install -a
 
 
 p "规范 Makefile 版本号"

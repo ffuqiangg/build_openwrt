@@ -69,8 +69,8 @@ sed -e 's,git.openwrt.org/feed/packages,github.com/openwrt/packages,g' \
     -i ./feeds.conf.default
 
 p "更新 Feeds"
-./scripts/feeds update -f -a
-./scripts/feeds install -f -a
+./scripts/feeds update -a
+./scripts/feeds install -a
 
 
 p "卸载无法编译的包"
