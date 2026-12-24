@@ -147,6 +147,8 @@ sed -i 'N;/\n.*commit dockerd/!P;D' ./package/istoreos-files/files/etc/uci-defau
 sed -i '/commit dockerd/{N;d;}' ./package/istoreos-files/files/etc/uci-defaults/09_istoreos
 
 
+p "golang"
+sed -i 's/^GO_DEFAULT_VERSION:=.*/GO_DEFAULT_VERSION:=1.27/' ./feeds/packages/lang/golang/golang-values.mk
 p "Autocore"
 cp -rf ${otherdir}/autocore-arm ./package/add/autocore
 p "Coremark"
