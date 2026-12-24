@@ -143,22 +143,22 @@ p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
 
-p "替换 sing-box"
-rm -rf ./feeds/packages/net/sing-box/*
-wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
-p "v2rayA"
-rm -rf ./feeds/luci/applications/luci-app-v2raya ./feeds/packages/net/v2raya
-cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-v2raya ./feeds/luci/applications/luci-app-v2raya
-cp -rf ${otherdir}/imm_pkg_ma/net/v2raya ./feeds/packages/net/v2raya
-p "Passwall & OpenWrt-momo"
-rm -rf ./feeds/packages/net/{xray-core,microsocks}
-cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld ./package/add/
-rm -rf ./package/add/openwrt_helloworld/{v2ray-geodata,luci-app-ssr-plus}
-p "OpenWrt-nikki"
-rm -rf ./package/add/openwrt_helloworld/{mihomo-alpha,mihomo-meta}
-cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
-rm -rf ./package/add/luci-app-nikki/mihomo-alpha
-sed -i '/mihomo-alpha/d' ./package/add/luci-app-nikki/mihomo-meta/Makefile
+# p "替换 sing-box"
+# rm -rf ./feeds/packages/net/sing-box/*
+# wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
+# p "v2rayA"
+# rm -rf ./feeds/luci/applications/luci-app-v2raya ./feeds/packages/net/v2raya
+# cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-v2raya ./feeds/luci/applications/luci-app-v2raya
+# cp -rf ${otherdir}/imm_pkg_ma/net/v2raya ./feeds/packages/net/v2raya
+# p "Passwall & OpenWrt-momo"
+# rm -rf ./feeds/packages/net/{xray-core,microsocks}
+# cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld ./package/add/
+# rm -rf ./package/add/openwrt_helloworld/{v2ray-geodata,luci-app-ssr-plus}
+# p "OpenWrt-nikki"
+# rm -rf ./package/add/openwrt_helloworld/{mihomo-alpha,mihomo-meta}
+# cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
+# rm -rf ./package/add/luci-app-nikki/mihomo-alpha
+# sed -i '/mihomo-alpha/d' ./package/add/luci-app-nikki/mihomo-meta/Makefile
 
 p "MosDNS"
 rm -rf ./feeds/packages/net/{v2ray-geodata,mosdns}
@@ -174,10 +174,10 @@ p "Diskman 磁盘管理"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-diskman ./package/add/luci-app-diskman
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-diskman/Makefile
 
-p "Zerotier"
-rm -rf ./feeds/luci/applications/luci-app-zerotier ./feeds/packages/net/zerotier
-cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-zerotier ./feeds/luci/applications/luci-app-zerotier
-cp -rf ${otherdir}/imm_pkg_ma/net/zerotier ./feeds/packages/net/zerotier
+# p "Zerotier"
+# rm -rf ./feeds/luci/applications/luci-app-zerotier ./feeds/packages/net/zerotier
+# cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-zerotier ./feeds/luci/applications/luci-app-zerotier
+# cp -rf ${otherdir}/imm_pkg_ma/net/zerotier ./feeds/packages/net/zerotier
 p "Filebrowser 文件管理器"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{filebrowser,luci-app-filebrowser-go} ./package/add/
 p "KMS 服务器"
