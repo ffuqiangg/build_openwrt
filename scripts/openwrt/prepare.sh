@@ -134,9 +134,12 @@ p "NETKIT"
 sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_version}
 
 
-p "IP/MAC 绑定"
-cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-arpbind ./package/add/luci-app-arpbind
-sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-arpbind/Makefile
+p "golang"
+rm -rf ./feeds/packages/lang/golang
+cp -rf ${otherdir}/imm_pkg_ma/lang/golang ./feeds/packages/lang/golang
+p "rust"
+rm -rf ./feeds/packages/lang/rust
+clone main ${rust_repo} ./feeds/packages/lang/rust
 p "Autocore"
 cp -rf ${otherdir}/autocore-arm ./package/add/autocore
 p "Coremark"
@@ -187,6 +190,9 @@ cp -rf ${otherdir}/imm_pkg_ma/net/vlmcsd ./package/add/
 p "定时重启 AutoReboot"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/luci-app-autoreboot ./package/add/luci-app-autoreboot
 
+p "IP/MAC 绑定"
+cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-arpbind ./package/add/luci-app-arpbind
+sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-arpbind/Makefile
 p "Nlbw 带宽监控"
 sed -i 's/services/network/g' ./package/feeds/luci/luci-app-nlbwmon/root/usr/share/luci/menu.d/luci-app-nlbwmon.json
 sed -i 's/services/network/g' ./package/feeds/luci/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js
