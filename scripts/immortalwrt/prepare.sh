@@ -60,8 +60,17 @@ p ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>"
 p "进入编译目录 ${wrtdir}"
 cd ${wrtdir}
 
-p "更新 Feeds"
+p "更新 feeds"
 ./scripts/feeds update -a
+
+p "golang"
+rm -rf ./feeds/packages/lang/golang
+cp -rf ${otherdir}/imm_pkg_ma/lang/golang ./feeds/packages/lang/golang
+p "rust"
+rm -rf ./feeds/packages/lang/rust
+clone main ${rust_repo} ./feeds/packages/lang/rust
+
+p "安装 feeds"
 ./scripts/feeds install -a
 
 
@@ -124,12 +133,6 @@ p "NETKIT"
 sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_version}
 
 
-p "golang"
-rm -rf ./feeds/packages/lang/golang
-cp -rf ${otherdir}/imm_pkg_ma/lang/golang ./feeds/packages/lang/golang
-p "rust"
-rm -rf ./feeds/packages/lang/rust
-clone main ${rust_repo} ./feeds/packages/lang/rust
 p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark

@@ -63,8 +63,10 @@ p "进入编译目录 ${wrtdir}"
 cd ${wrtdir}
 
 
-p "更新 Feeds"
+p "更新 feeds"
 ./scripts/feeds update -a
+
+p "安装 feeds"
 ./scripts/feeds install -a
 
 

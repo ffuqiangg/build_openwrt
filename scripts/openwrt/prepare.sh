@@ -68,8 +68,17 @@ sed -e 's,git.openwrt.org/feed/packages,github.com/openwrt/packages,g' \
     -e 's,git.openwrt.org/feed/telephony,github.com/openwrt/telephony,g' \
     -i ./feeds.conf.default
 
-p "更新 Feeds"
+p "更新 feeds"
 ./scripts/feeds update -a
+
+p "golang"
+rm -rf ./feeds/packages/lang/golang
+cp -rf ${otherdir}/imm_pkg_ma/lang/golang ./feeds/packages/lang/golang
+p "rust"
+rm -rf ./feeds/packages/lang/rust
+clone main ${rust_repo} ./feeds/packages/lang/rust
+
+p "安装 feeds"
 ./scripts/feeds install -a
 
 
@@ -134,12 +143,6 @@ p "NETKIT"
 sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_version}
 
 
-p "golang"
-rm -rf ./feeds/packages/lang/golang
-cp -rf ${otherdir}/imm_pkg_ma/lang/golang ./feeds/packages/lang/golang
-p "rust"
-rm -rf ./feeds/packages/lang/rust
-clone main ${rust_repo} ./feeds/packages/lang/rust
 p "Autocore"
 cp -rf ${otherdir}/autocore-arm ./package/add/autocore
 p "Coremark"
