@@ -73,8 +73,8 @@ p "更新 Feeds"
 ./scripts/feeds install -a
 
 
-# p "卸载无法编译的包"
-# ./scripts/feeds uninstall luci-app-weechat luci-app-tailscale-community prosody tailscale telegraf || true
+p "卸载无法编译的包"
+./scripts/feeds uninstall luci-app-weechat dnsdist snort3 knot-resolver openappid || true
 p "luci-app-attendedsysupgrade"
 sed -i '/luci-app-attendedsysupgrade/d' ./feeds/luci/collections/luci-nginx/Makefile
 
@@ -134,69 +134,69 @@ p "NETKIT"
 sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_version}
 
 
-# p "IP/MAC 绑定"
-# cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-arpbind ./package/add/luci-app-arpbind
-# sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-arpbind/Makefile
-# p "Autocore"
-# cp -rf ${otherdir}/autocore-arm ./package/add/autocore
-# p "Coremark"
-# rm -rf ./feeds/packages/utils/coremark
-# cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
+p "IP/MAC 绑定"
+cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-arpbind ./package/add/luci-app-arpbind
+sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-arpbind/Makefile
+p "Autocore"
+cp -rf ${otherdir}/autocore-arm ./package/add/autocore
+p "Coremark"
+rm -rf ./feeds/packages/utils/coremark
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
 
-# p "替换 sing-box"
-# rm -rf ./feeds/packages/net/sing-box/*
-# wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
-# p "v2rayA"
-# rm -rf ./feeds/luci/applications/luci-app-v2raya ./feeds/packages/net/v2raya
-# cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-v2raya ./feeds/luci/applications/luci-app-v2raya
-# cp -rf ${otherdir}/imm_pkg_ma/net/v2raya ./feeds/packages/net/v2raya
-# p "Passwall & OpenWrt-momo"
-# rm -rf ./feeds/packages/net/{xray-core,microsocks}
-# cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld ./package/add/
-# rm -rf ./package/add/openwrt_helloworld/{v2ray-geodata,luci-app-ssr-plus}
-# p "OpenWrt-nikki"
-# rm -rf ./package/add/openwrt_helloworld/{mihomo-alpha,mihomo-meta}
-# cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
-# rm -rf ./package/add/luci-app-nikki/mihomo-alpha
-# sed -i '/mihomo-alpha/d' ./package/add/luci-app-nikki/mihomo-meta/Makefile
+p "替换 sing-box"
+rm -rf ./feeds/packages/net/sing-box/*
+wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
+p "v2rayA"
+rm -rf ./feeds/luci/applications/luci-app-v2raya ./feeds/packages/net/v2raya
+cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-v2raya ./feeds/luci/applications/luci-app-v2raya
+cp -rf ${otherdir}/imm_pkg_ma/net/v2raya ./feeds/packages/net/v2raya
+p "Passwall & OpenWrt-momo"
+rm -rf ./feeds/packages/net/{xray-core,microsocks}
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld ./package/add/
+rm -rf ./package/add/openwrt_helloworld/{v2ray-geodata,luci-app-ssr-plus}
+p "OpenWrt-nikki"
+rm -rf ./package/add/openwrt_helloworld/{mihomo-alpha,mihomo-meta}
+cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
+rm -rf ./package/add/luci-app-nikki/mihomo-alpha
+sed -i '/mihomo-alpha/d' ./package/add/luci-app-nikki/mihomo-meta/Makefile
 
-# p "MosDNS"
-# rm -rf ./feeds/packages/net/{v2ray-geodata,mosdns}
-# cp -rf ${otherdir}/openwrt-add/apps/luci-app-mosdns ./package/add/luci-app-mosdns
-# cp -rf ${otherdir}/v2ray_geodata ./package/add/v2ray-geodata
+p "MosDNS"
+rm -rf ./feeds/packages/net/{v2ray-geodata,mosdns}
+cp -rf ${otherdir}/openwrt-add/apps/luci-app-mosdns ./package/add/luci-app-mosdns
+cp -rf ${otherdir}/v2ray_geodata ./package/add/v2ray-geodata
 
-# p "Podman"
-# cp -rf ${otherdir}/podman ./package/luci-app-podman
-# sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
-# sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
-# sed -i 's#admin/#&services/#g' ./package/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
-# p "Diskman 磁盘管理"
-# cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-diskman ./package/add/luci-app-diskman
-# sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-diskman/Makefile
+p "Podman"
+cp -rf ${otherdir}/podman ./package/luci-app-podman
+sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
+sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
+sed -i 's#admin/#&services/#g' ./package/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
+p "Diskman 磁盘管理"
+cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-diskman ./package/add/luci-app-diskman
+sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-diskman/Makefile
 
-# p "Zerotier"
-# rm -rf ./feeds/luci/applications/luci-app-zerotier ./feeds/packages/net/zerotier
-# cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-zerotier ./feeds/luci/applications/luci-app-zerotier
-# cp -rf ${otherdir}/imm_pkg_ma/net/zerotier ./feeds/packages/net/zerotier
-# p "Filebrowser 文件管理器"
-# cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{filebrowser,luci-app-filebrowser-go} ./package/add/
-# p "KMS 服务器"
-# cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-vlmcsd ./package/add/
-# sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-vlmcsd/Makefile
-# cp -rf ${otherdir}/imm_pkg_ma/net/vlmcsd ./package/add/
-# p "定时重启 AutoReboot"
-# cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/luci-app-autoreboot ./package/add/luci-app-autoreboot
+p "Zerotier"
+rm -rf ./feeds/luci/applications/luci-app-zerotier ./feeds/packages/net/zerotier
+cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-zerotier ./feeds/luci/applications/luci-app-zerotier
+cp -rf ${otherdir}/imm_pkg_ma/net/zerotier ./feeds/packages/net/zerotier
+p "Filebrowser 文件管理器"
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{filebrowser,luci-app-filebrowser-go} ./package/add/
+p "KMS 服务器"
+cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-vlmcsd ./package/add/
+sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-vlmcsd/Makefile
+cp -rf ${otherdir}/imm_pkg_ma/net/vlmcsd ./package/add/
+p "定时重启 AutoReboot"
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/luci-app-autoreboot ./package/add/luci-app-autoreboot
 
-# p "Nlbw 带宽监控"
-# sed -i 's/services/network/g' ./package/feeds/luci/luci-app-nlbwmon/root/usr/share/luci/menu.d/luci-app-nlbwmon.json
-# sed -i 's/services/network/g' ./package/feeds/luci/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js
-# p "Bandix 流量监控"
-# cp -rf ${otherdir}/openwrt-add/apps/{openwrt-bandix,luci-app-bandix} ./package/add/
-# p "终端 TTYD"
-# sed -i 's,services,system,g' ./package/feeds/luci/luci-app-ttyd/root/usr/share/luci/menu.d/luci-app-ttyd.json
+p "Nlbw 带宽监控"
+sed -i 's/services/network/g' ./package/feeds/luci/luci-app-nlbwmon/root/usr/share/luci/menu.d/luci-app-nlbwmon.json
+sed -i 's/services/network/g' ./package/feeds/luci/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js
+p "Bandix 流量监控"
+cp -rf ${otherdir}/openwrt-add/apps/{openwrt-bandix,luci-app-bandix} ./package/add/
+p "终端 TTYD"
+sed -i 's,services,system,g' ./package/feeds/luci/luci-app-ttyd/root/usr/share/luci/menu.d/luci-app-ttyd.json
 
-# p "晶晨宝盒"
-# cp -rf ${otherdir}/amlogic/luci-app-amlogic ./package/add/
+p "晶晨宝盒"
+cp -rf ${otherdir}/amlogic/luci-app-amlogic ./package/add/
 
 
 p "Vermagic 内核兼容模块"
