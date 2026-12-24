@@ -134,6 +134,8 @@ p "NETKIT"
 sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_version}
 
 
+p "golang"
+sed -i 's/^GO_DEFAULT_VERSION:=.*/GO_DEFAULT_VERSION:=1.27/' ./feeds/packages/lang/golang/golang-values.mk
 p "Autocore"
 cp -rf ${otherdir}/autocore-arm ./package/add/autocore
 p "Coremark"
