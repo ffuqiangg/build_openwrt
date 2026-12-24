@@ -134,16 +134,6 @@ p "NETKIT"
 sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_version}
 
 
-p "node"
-rm -rf ./feeds/packages/lang/node
-clone packages-24.10 ${node_repo} ./feeds/packages/lang/node
-p "golang"
-rm -rf ./feeds/packages/lang/golang
-clone 27.x ${golang_repo} ./feeds/packages/lang/golang
-p "rust"
-rm -rf ./feeds/packages/lang/rust
-clone main ${rust_repo} ./feeds/packages/lang/rust
-
 p "IP/MAC 绑定"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-arpbind ./package/add/luci-app-arpbind
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-arpbind/Makefile
