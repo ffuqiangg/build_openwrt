@@ -63,7 +63,7 @@ p "进入编译目录 ${wrtdir}"
 cd ${wrtdir}
 
 
-p "更新 feeds"
+p "处理 feeds"
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
@@ -132,6 +132,9 @@ p "调整 default-settings"
 sed -i '/services/d' ./package/lean/default-settings/files/zzz-default-settings
 
 
+p "golang"
+rm -rf ./feeds/packages/lang/golang
+clone 27.x ${golang_repo} ./feeds/packages/lang/golang
 p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark

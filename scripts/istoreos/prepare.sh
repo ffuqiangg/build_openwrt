@@ -73,7 +73,7 @@ p "进入编译目录 ${wrtdir}"
 cd ${wrtdir}
 
 
-p "更新 feeds"
+p "处理 feeds"
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
@@ -148,7 +148,8 @@ sed -i '/commit dockerd/{N;d;}' ./package/istoreos-files/files/etc/uci-defaults/
 
 
 p "golang"
-sed -i 's/^GO_DEFAULT_VERSION:=.*/GO_DEFAULT_VERSION:=1.27/' ./feeds/packages/lang/golang/golang-values.mk
+rm -rf ./feeds/packages/lang/golang
+clone 27.x ${golang_repo} ./feeds/packages/lang/golang
 p "Autocore"
 cp -rf ${otherdir}/autocore-arm ./package/add/autocore
 p "Coremark"

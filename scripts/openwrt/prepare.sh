@@ -68,7 +68,7 @@ sed -e 's,git.openwrt.org/feed/packages,github.com/openwrt/packages,g' \
     -e 's,git.openwrt.org/feed/telephony,github.com/openwrt/telephony,g' \
     -i ./feeds.conf.default
 
-p "更新 feeds"
+p "处理 feeds"
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 
@@ -135,7 +135,8 @@ sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_versi
 
 
 p "golang"
-sed -i 's/^GO_DEFAULT_VERSION:=.*/GO_DEFAULT_VERSION:=1.27/' ./feeds/packages/lang/golang/golang-values.mk
+rm -rf ./feeds/packages/lang/golang
+clone 27.x ${golang_repo} ./feeds/packages/lang/golang
 p "Autocore"
 cp -rf ${otherdir}/autocore-arm ./package/add/autocore
 p "Coremark"
