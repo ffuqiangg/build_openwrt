@@ -75,6 +75,9 @@ cd ${wrtdir}
 
 p "处理 feeds"
 ./scripts/feeds update -a
+# golang
+rm -rf ./feeds/packages/lang/golang
+cp -rf ${otherdir}/imm_pkg_ma/lang/golang ./feeds/packages/lang/golang
 ./scripts/feeds install -a
 
 
