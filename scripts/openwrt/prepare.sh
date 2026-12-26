@@ -138,6 +138,9 @@ p "NETKIT"
 sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_version}
 
 
+p "rust"
+rm -rf ./feeds/packages/lang/rust
+clone main ${rust_repo} ./feeds/packages/lang/rust
 p "Autocore"
 cp -rf ${otherdir}/autocore-arm ./package/add/autocore
 p "Coremark"
