@@ -42,6 +42,7 @@ p "下载其它仓库"
 clone master ${immortalwrt_luci_repo} ${otherdir}/imm_luci_ma &
 clone master ${immortalwrt_pkg_repo} ${otherdir}/imm_pkg_ma &
 clone master ${openwrt_pkg_repo} ${otherdir}/op_pkg_ma &
+clone master ${openwrt_luci_repo} ${otherdir}/op_luci_ma &
 clone master ${v2ray_geodata_repo} ${otherdir}/v2ray_geodata &
 clone main ${podman_repo} ${otherdir}/podman &
 clone openwrt-25.12 ${autocore_arm_repo} ${otherdir}/autocore-arm &
@@ -201,6 +202,9 @@ p "Bandix 流量监控"
 cp -rf ${otherdir}/openwrt-add/apps/{openwrt-bandix,luci-app-bandix} ./package/add/
 p "终端 TTYD"
 sed -i 's,services,system,g' ./package/feeds/luci/luci-app-ttyd/root/usr/share/luci/menu.d/luci-app-ttyd.json
+p "修复 DHCP LuCI"
+rm -rf ./feeds/luci/modules/{luci-base,luci-mod-network}
+cp -rf ${otherdir}/op_luci_ma/modules/{luci-base,luci-mod-network} ./feeds/luci/modules/
 
 p "晶晨宝盒"
 cp -rf ${otherdir}/amlogic/luci-app-amlogic ./package/add/
