@@ -50,3 +50,6 @@ CONFIG_PACKAGE_tar=y
 CONFIG_PACKAGE_uuidgen=y
 CONFIG_PACKAGE_xfs-fsck=y
 CONFIG_PACKAGE_xfs-mkfs=y
+
+# luci
+CONFIG_PACKAGE_luci=y
