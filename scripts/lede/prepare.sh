@@ -207,7 +207,5 @@ sed -i 's/@WRT_DISTRIB@/LEDE/g' ./files/etc/banner
 
 p "清理临时文件"
 rm -rf ${otherdir}
-find ./ -name *.orig | xargs rm -f
-find ./ -name *.rej | xargs rm -f
 
 p "容器内脚本结束"
