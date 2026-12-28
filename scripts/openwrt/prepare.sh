@@ -153,7 +153,7 @@ cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/xray-core ./feeds/packa
 p "OpenWrt-momo"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/{luci-app-momo,momo} ./package/add/
 rm -rf ./feeds/packages/net/sing-box/*
-cp -f ${ffdir}/files/patch/sig-box.makefile ./feeds/packages/net/sing-box/Makefile
+wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
 p "OpenWrt-nikki"
 cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
 rm -rf ./package/add/luci-app-nikki/mihomo-alpha
@@ -205,7 +205,7 @@ rm -f profiles.json
 
 
 p "复制自定义文件目录"
-cp -rf ${ffdir}/files ./files && rm -rf ./files/patch
+cp -rf ${ffdir}/files ./files
 mkdir -p ./files/etc/uci-defaults
 cp -f ${ffdir}/scripts/openwrt/zzz-default-settings ./files/etc/uci-defaults/
 p "banner"
