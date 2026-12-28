@@ -47,6 +47,7 @@ clone master ${v2ray_geodata_repo} ${otherdir}/v2ray_geodata &
 clone main ${podman_repo} ${otherdir}/podman &
 clone openwrt-25.12 ${autocore_arm_repo} ${otherdir}/autocore-arm &
 clone master ${openwrt_add_repo} ${otherdir}/openwrt-add &
+clone main ${diskman_repo} ${otherdir}/diskman &
 clone main ${amlogic_repo} ${otherdir}/amlogic &
 wait && sync
 
@@ -148,15 +149,13 @@ p "替换 sing-box"
 rm -rf ./feeds/packages/net/sing-box/*
 wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
 p "v2rayA"
-rm -rf ./feeds/luci/applications/luci-app-v2raya ./feeds/packages/net/v2raya
+rm -rf ./feeds/luci/applications/luci-app-v2raya ./feeds/packages/net/v2raya ./feeds/packages/net/xray-core
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-v2raya ./feeds/luci/applications/luci-app-v2raya
 cp -rf ${otherdir}/imm_pkg_ma/net/v2raya ./feeds/packages/net/v2raya
-p "Passwall & OpenWrt-momo"
-rm -rf ./feeds/packages/net/{xray-core,microsocks}
-cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld ./package/add/
-rm -rf ./package/add/openwrt_helloworld/{v2ray-geodata,luci-app-ssr-plus}
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/xray-core ./feeds/packages/net/xray-core
+p "OpenWrt-momo"
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/luci-app-momo ./package/add/
 p "OpenWrt-nikki"
-rm -rf ./package/add/openwrt_helloworld/{mihomo-alpha,mihomo-meta}
 cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
 rm -rf ./package/add/luci-app-nikki/mihomo-alpha
 sed -i '/mihomo-alpha/d' ./package/add/luci-app-nikki/mihomo-meta/Makefile
@@ -171,18 +170,18 @@ cp -rf ${otherdir}/podman ./package/luci-app-podman
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
-p "Diskman 磁盘管理"
-cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-diskman ./package/add/luci-app-diskman
-sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-diskman/Makefile
+p "DiskMan"
+cp -rf ${otherdir}/diskman/luci-app-diskman ./package/add/luci-app-diskman
 
 p "Filebrowser 文件管理器"
-cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{filebrowser,luci-app-filebrowser-go} ./package/add/
+cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-filebrowser-go ./feeds/luci/applications/luci-app-filebrowser-go
+sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./feeds/luci/applications/luci-app-filebrowser-go/Makefile
+cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser ./feeds/packages/utils/filebrowser
+sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./feeds/packages/utils/filebrowser/Makefile
 p "KMS 服务器"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-vlmcsd ./package/add/
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-vlmcsd/Makefile
 cp -rf ${otherdir}/imm_pkg_ma/net/vlmcsd ./package/add/
-p "定时重启 AutoReboot"
-cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/luci-app-autoreboot ./package/add/luci-app-autoreboot
 
 p "IP/MAC 绑定"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-arpbind ./package/add/luci-app-arpbind
