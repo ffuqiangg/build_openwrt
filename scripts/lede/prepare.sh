@@ -40,6 +40,7 @@ clone openwrt-25.12 ${immortalwrt_pkg_repo} ${otherdir}/imm_pkg_25 &
 clone master ${v2ray_geodata_repo} ${otherdir}/v2ray_geodata &
 clone master ${openwrt_add_repo} ${otherdir}/openwrt-add &
 clone main ${podman_repo} ${otherdir}/podman &
+clone main ${diskman_repo} ${otherdir}/diskman &
 wait && sync
 
 p "一些调整"
@@ -146,14 +147,11 @@ p "v2rayA"
 rm -rf ./feeds/luci/applications/luci-app-v2raya ./feeds/packages/net/v2raya
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-v2raya ./feeds/luci/applications/luci-app-v2raya
 cp -rf ${otherdir}/imm_pkg_ma/net/v2raya ./feeds/packages/net/v2raya
-p "Passwall & OpenWrt-momo"
-rm -rf ./feeds/luci/applications/luci-app-passwall
-rm -rf ./feeds/packages/net/{chinadns-ng,dns2socks,dns2tcp,geoview,hysteria,microsocks,pdnsd-alt,tcping,trojan,xray-core}
-cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld ./package/add/
+p "OpenWrt-momo"
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/luci-app-momo ./package/add/
 rm -rf ./package/add/openwrt_helloworld/{v2ray-geodata,luci-app-ssr-plus}
 p "OpenWrt-nikki"
 rm -rf ./feeds/luci/applications/luci-app-nikki ./feeds/packages/net/nikki ./feeds/packages/net/mihomo
-rm -rf ./package/add/openwrt_helloworld/{mihomo-alpha,mihomo-meta}
 cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
 rm -rf ./package/add/luci-app-nikki/mihomo-alpha
 sed -i '/mihomo-alpha/d' ./package/add/luci-app-nikki/mihomo-meta/Makefile
@@ -188,12 +186,13 @@ sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/netavark/Makefile
 
 p "Filebrowser 文件管理器"
 rm -rf ./feeds/luci/applications/luci-app-filebrowser-go ./feeds/packages/utils/filebrowser
-cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{filebrowser,luci-app-filebrowser-go} ./package/add/
+cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-filebrowser-go ./feeds/luci/applications/luci-app-filebrowser-go
+cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser ./feeds/packages/utils/filebrowser
+p "DiskMan"
+rm -rf ./feeds/luci/applications/luci-app-diskman
+cp -rf ${otherdir}/diskman/luci-app-diskman ./package/add/luci-app-diskman
 p "Samba4 网络共享"
 sed -i 's/nas/services/g' ./feeds/luci/applications/luci-app-samba4/root/usr/share/luci/menu.d/luci-app-samba4.json
-p "FTP 服务器"
-sed -i -e 's/nas/services/g' -e 's/NAS/Services/g' ./feeds/luci/applications/luci-app-vsftpd/luasrc/controller/vsftpd.lua
-sed -i 's/nas/services/g' ./feeds/luci/applications/luci-app-vsftpd/luasrc/model/cbi/vsftpd/{item.lua,users.lua}
 p "硬盘休眠"
 sed -i 's/nas/services/g' ./feeds/luci/applications/luci-app-hd-idle/root/usr/share/luci/menu.d/luci-app-hd-idle.json
 
