@@ -154,7 +154,7 @@ cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-v2raya ./feeds/luci/applica
 cp -rf ${otherdir}/imm_pkg_ma/net/v2raya ./feeds/packages/net/v2raya
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/xray-core ./feeds/packages/net/xray-core
 p "OpenWrt-momo"
-cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/luci-app-momo ./package/add/
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/{luci-app-momo,momo} ./package/add/
 p "OpenWrt-nikki"
 cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
 rm -rf ./package/add/luci-app-nikki/mihomo-alpha
