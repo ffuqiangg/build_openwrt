@@ -187,7 +187,7 @@ sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/netavark/Makefile
 p "Filebrowser 文件管理器"
 rm -rf ./feeds/luci/applications/luci-app-filebrowser-go ./feeds/packages/utils/filebrowser
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-filebrowser-go ./feeds/luci/applications/luci-app-filebrowser-go
-cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser ./feeds/packages/utils/filebrowser
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/filebrowser ./feeds/packages/utils/filebrowser
 p "DiskMan"
 rm -rf ./feeds/luci/applications/luci-app-diskman
 cp -rf ${otherdir}/diskman/luci-app-diskman ./package/add/luci-app-diskman
