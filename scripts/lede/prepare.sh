@@ -167,10 +167,10 @@ p "终端 TTYD"
 sed -i 's/services/system/g' ./feeds/luci/applications/luci-app-ttyd/root/usr/share/luci/menu.d/luci-app-ttyd.json
 
 p "Podman"
-cp -rf ${otherdir}/podman ./package/luci-app-podman
-sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
-sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
-sed -i 's#admin/#&services/#g' ./package/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
+cp -rf ${otherdir}/podman ./package/add/luci-app-podman
+sed -i 's#admin/#&services/#g' ./package/add/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
+sed -i 's#admin/#&services/#g' ./package/add/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
+sed -i 's#admin/#&services/#g' ./package/add/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
 rm -rf ./feeds/packages/utils/podman
 cp -rf ${otherdir}/op_pkg_25/utils/podman ./feeds/packages/utils/podman
 rm -rf ./feeds/packages/utils/crun
@@ -181,7 +181,8 @@ cp -rf ${otherdir}/op_pkg_25/net/netavark ./package/add/netavark
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/netavark/Makefile
 
 p "Filebrowser 文件管理器"
-rm -rf ./feeds/packages/utils/filebrowser
+rm -rf ./feeds/luci/applications/luci-app-filebrowser-go ./feeds/packages/utils/filebrowser
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/luci-app-filebrowser-go ./feeds/luci/applications/luci-app-filebrowser-go
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/filebrowser ./feeds/packages/utils/filebrowser
 p "DiskMan"
 rm -rf ./feeds/luci/applications/luci-app-diskman
