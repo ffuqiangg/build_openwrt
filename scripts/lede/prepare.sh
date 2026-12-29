@@ -145,7 +145,7 @@ cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/xray-core ./feeds/packa
 p "OpenWrt-momo"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/{luci-app-momo,momo} ./package/add/
 rm -rf ./feeds/packages/net/sing-box/*
-wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
+cp -f ${ffdir}/files/patch/sing-box.mk ./feeds/packages/net/sing-box/Makefile
 p "OpenWrt-nikki"
 rm -rf ./feeds/luci/applications/luci-app-nikki ./feeds/packages/net/nikki ./feeds/packages/net/mihomo
 cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
@@ -182,7 +182,7 @@ sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/netavark/Makefile
 
 p "Filebrowser 文件管理器"
 rm -rf ./feeds/packages/utils/filebrowser
-cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser ./feeds/packages/utils/filebrowser
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/filebrowser ./feeds/packages/utils/filebrowser
 p "DiskMan"
 rm -rf ./feeds/luci/applications/luci-app-diskman
 cp -rf ${otherdir}/diskman/luci-app-diskman ./package/add/luci-app-diskman
@@ -193,7 +193,7 @@ sed -i 's/nas/services/g' ./feeds/luci/applications/luci-app-hd-idle/root/usr/sh
 
 
 p "复制自定义文件目录"
-cp -rf ${ffdir}/files ./files
+cp -rf ${ffdir}/files ./files && rm -rf ./files/patch
 mkdir -p ./files/etc/uci-defaults
 cp -f ${ffdir}/scripts/lede/zzz-default-settings ./files/etc/uci-defaults/
 p "banner"

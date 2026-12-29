@@ -199,8 +199,7 @@ cp -rf ${otherdir}/immortalwrt/package/emortal/cpufreq ./package/add/cpufreq
 p "Filebrowser 文件管理器"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-filebrowser-go ./package/add/luci-app-filebrowser-go
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./packages/add/luci-app-filebrowser-go/Makefile
-cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser ./package/add/filebrowser
-sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/filebrowser/Makefile
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/filebrowser ./package/add/filebrowser
 p "KMS 服务器"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{luci-app-vlmcsd,vlmcsd} ./package/add/
 

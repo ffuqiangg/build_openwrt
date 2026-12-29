@@ -169,7 +169,7 @@ sed -i 's/nas/services/g' ./feeds/luci/applications/luci-app-hd-idle/root/usr/sh
 p "Filebrowser 文件管理器"
 rm -rf ./feeds/luci/applications/luci-app-filebrowser-go ./feeds/packages/utils/filebrowser
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-filebrowser-go ./feeds/luci/applications/luci-app-filebrowser-go
-cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser ./feeds/packages/utils/filebrowser
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/filebrowser ./feeds/packages/utils/filebrowser
 
 p "晶晨宝盒"
 cp -rf ${otherdir}/amlogic/luci-app-amlogic ./package/add/
