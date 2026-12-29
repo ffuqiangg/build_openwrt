@@ -36,7 +36,7 @@ p "下载其它仓库"
 . set_env "otherdir" "${workdir}/other"
 clone master ${immortalwrt_luci_repo} ${otherdir}/imm_luci_ma &
 clone master ${immortalwrt_pkg_repo} ${otherdir}/imm_pkg_ma &
-clone openwrt-25.12 ${immortalwrt_pkg_repo} ${otherdir}/imm_pkg_25 &
+clone openwrt-25.12 ${openwrt_pkg_repo} ${otherdir}/op_pkg_25 &
 clone master ${v2ray_geodata_repo} ${otherdir}/v2ray_geodata &
 clone master ${openwrt_add_repo} ${otherdir}/openwrt-add &
 clone main ${podman_repo} ${otherdir}/podman &
@@ -145,7 +145,7 @@ cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/xray-core ./feeds/packa
 p "OpenWrt-momo"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/{luci-app-momo,momo} ./package/add/
 rm -rf ./feeds/packages/net/sing-box/*
-cp -f ${ffdir}/files/patch/sing-box.mk ./feeds/packages/net/sing-box/Makefile
+wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
 p "OpenWrt-nikki"
 rm -rf ./feeds/luci/applications/luci-app-nikki ./feeds/packages/net/nikki ./feeds/packages/net/mihomo
 cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
@@ -172,12 +172,12 @@ sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/reso
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
 rm -rf ./feeds/packages/utils/podman
-cp -rf ${otherdir}/imm_pkg_25/utils/podman ./feeds/packages/utils/podman
+cp -rf ${otherdir}/op_pkg_25/utils/podman ./feeds/packages/utils/podman
 rm -rf ./feeds/packages/utils/crun
-cp -rf ${otherdir}/imm_pkg_25/utils/crun ./feeds/packages/utils/crun
-cp -rf ${otherdir}/imm_pkg_25/net/aardvark-dns ./package/add/
+cp -rf ${otherdir}/op_pkg_25/utils/crun ./feeds/packages/utils/crun
+cp -rf ${otherdir}/op_pkg_25/net/aardvark-dns ./package/add/aardvark-dns
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/aardvark-dns/Makefile
-cp -rf ${otherdir}/imm_pkg_25/net/netavark ./package/add/
+cp -rf ${otherdir}/op_pkg_25/net/netavark ./package/add/netavark
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/netavark/Makefile
 
 p "Filebrowser 文件管理器"
