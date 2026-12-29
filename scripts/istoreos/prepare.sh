@@ -200,6 +200,15 @@ p "Filebrowser 文件管理器"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-filebrowser-go ./package/add/luci-app-filebrowser-go
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./packages/add/luci-app-filebrowser-go/Makefile
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/filebrowser ./package/add/filebrowser
+cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser/files ./feeds/packages/utils/filebrowser/
+sed -i \
+    '/\t$(INSTALL_BIN) $(PKG_BUILD_DIR)\/filebrowser $(1)\/usr\/sbin\/filebrowser/c\' \
+    '\t$(INSTALL_BIN) $(PKG_BUILD_DIR)/filebrowser $(1)/usr/bin/filebrowser\' \
+    '\n\t$(INSTALL_DIR) $(1)/etc/config\' \
+    '\n\t$(INSTALL_CONF) $(CURDIR)/files/filebrowser.config $(1)/etc/config/filebrowser\' \
+    '\n\t$(INSTALL_DIR) $(1)/etc/init.d\' \
+    '\n\t$(INSTALL_BIN) $(CURDIR)/files/filebrowser.init $(1)/etc/init.d/filebrowser' \
+    ./feeds/packages/utils/filebrowser/Makefile
 p "KMS 服务器"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{luci-app-vlmcsd,vlmcsd} ./package/add/
 
