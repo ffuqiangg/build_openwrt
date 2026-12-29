@@ -127,28 +127,21 @@ sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_versi
 p "golang"
 rm -rf ./feeds/packages/lang/golang
 clone 27.x ${golang_repo} ./feeds/packages/lang/golang
-p "rust"
-rm -rf ./feeds/packages/lang/rust
-clone main ${rust_repo} ./feeds/packages/lang/rust
 p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
 
-p "替换 sing-box"
-rm -rf ./feeds/packages/net/sing-box/*
-wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
 p "v2rayA"
 rm -rf ./feeds/luci/applications/luci-app-v2raya ./feeds/packages/net/v2raya
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-v2raya ./feeds/luci/applications/luci-app-v2raya
 cp -rf ${otherdir}/imm_pkg_ma/net/v2raya ./feeds/packages/net/v2raya
-p "Passwall & OpenWrt-momo"
-rm -rf ./feeds/luci/applications/luci-app-passwall
-rm -rf ./feeds/packages/lang/lua-neturl
-rm -rf ./feeds/packages/net/{chinadns-ng,dns2socks,dns2tcp,hysteria,ipt2socks,microsocks,redsocks2,shadow-tls,shadowsocks-rust,simple-obfs,tcping,trojan,trojan-plus,tuic-client,v2ray-core,v2ray-plugin,xray-core,xray-plugin}
-cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld ./package/add/
-rm -rf ./package/add/openwrt_helloworld/{v2ray-geodata,luci-app-ssr-plus}
+rm -rf ./feeds/packages/net/xray-core
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/xray-core ./feeds/packages/net/xray-core
+p "OpenWrt-momo"
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_helloworld/{luci-app-momo,momo} ./package/add/
+rm -rf ./feeds/packages/net/sing-box/*
+wget https://github.com/coolsnowwolf/packages/raw/refs/heads/master/net/sing-box/Makefile -O ./feeds/packages/net/sing-box/Makefile
 p "OpenWrt-nikki"
-rm -rf ./package/add/openwrt_helloworld/{mihomo-alpha,mihomo-meta}
 cp -rf ${otherdir}/openwrt-add/apps/OpenWrt-mihomo ./package/add/luci-app-nikki
 rm -rf ./package/add/luci-app-nikki/mihomo-alpha
 sed -i '/mihomo-alpha/d' ./package/add/luci-app-nikki/mihomo-meta/Makefile
@@ -175,7 +168,8 @@ p "硬盘休眠"
 sed -i 's/nas/services/g' ./feeds/luci/applications/luci-app-hd-idle/root/usr/share/luci/menu.d/luci-app-hd-idle.json
 p "Filebrowser 文件管理器"
 rm -rf ./feeds/luci/applications/luci-app-filebrowser-go ./feeds/packages/utils/filebrowser
-cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{filebrowser,luci-app-filebrowser-go} ./package/add/
+cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-filebrowser-go ./feeds/luci/applications/luci-app-filebrowser-go
+cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/filebrowser ./feeds/packages/utils/filebrowser
 
 p "晶晨宝盒"
 cp -rf ${otherdir}/amlogic/luci-app-amlogic ./package/add/
