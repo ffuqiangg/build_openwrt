@@ -53,14 +53,11 @@ CONFIG_PACKAGE_xfs-mkfs=y
 
 # basic
 CONFIG_PACKAGE_autocore=y
-CONFIG_PACKAGE_cfdisk=y
 CONFIG_PACKAGE_coremark=y
-CONFIG_PACKAGE_ethtool=y
+CONFIG_PACKAGE_coreutils=y
 CONFIG_PACKAGE_htop=y
-CONFIG_PACKAGE_iftop=y
 CONFIG_PACKAGE_iperf3=y
 CONFIG_PACKAGE_jq=y
-CONFIG_PACKAGE_kmod-fs-f2fs=y
 CONFIG_PACKAGE_openssh-sftp-server=y
 CONFIG_PACKAGE_vim-full=y
 CONFIG_PACKAGE_vim-runtime=y

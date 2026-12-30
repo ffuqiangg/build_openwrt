@@ -17,20 +17,16 @@ CONFIG_BUILD_LOG_DIR="./logs"
 CONFIG_PACKAGE_autocore-arm=y
 CONFIG_PACKAGE_bash=y
 CONFIG_PACKAGE_bsdtar=y
-CONFIG_PACKAGE_cfdisk=y
 CONFIG_PACKAGE_coremark=y
+CONFIG_PACKAGE_coreutils=y
 CONFIG_PACKAGE_curl=y
-CONFIG_PACKAGE_ethtool=y
 CONFIG_PACKAGE_htop=y
-CONFIG_PACKAGE_iftop=y
 CONFIG_PACKAGE_iperf3=y
 CONFIG_PACKAGE_jq=y
-CONFIG_PACKAGE_kmod-fs-f2fs=y
 CONFIG_PACKAGE_openssh-sftp-server=y
 CONFIG_PACKAGE_vim-full=y
 CONFIG_PACKAGE_vim-runtime=y
 CONFIG_PACKAGE_wget-ssl=y
-CONFIG_PACKAGE_xz-utils=y
 CONFIG_PACKAGE_zoneinfo-asia=y
 
 # ucode
