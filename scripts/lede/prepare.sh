@@ -131,6 +131,7 @@ cp -f ${ffdir}/scripts/lede/install-to-emmc.sh ./target/linux/amlogic/mesongx/ba
 
 p "调整 default-settings"
 sed -i '/services/d' ./package/lean/default-settings/files/zzz-default-settings
+sed -i 's/+luci-compat //' ./package/lean/default-settings/Makefile
 
 
 p "Coremark"
