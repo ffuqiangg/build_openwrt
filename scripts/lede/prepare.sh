@@ -185,14 +185,8 @@ rm -rf ./feeds/luci/applications/luci-app-filebrowser-go ./feeds/packages/utils/
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-filebrowser-go ./feeds/luci/applications/luci-app-filebrowser-go
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/filebrowser ./feeds/packages/utils/filebrowser
 cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser/files ./feeds/packages/utils/filebrowser/
-sed -i \
-    '/\t$(INSTALL_BIN) $(PKG_BUILD_DIR)\/filebrowser $(1)\/usr\/sbin\/filebrowser/c\' \
-    '\t$(INSTALL_BIN) $(PKG_BUILD_DIR)/filebrowser $(1)/usr/bin/filebrowser\' \
-    '\n\t$(INSTALL_DIR) $(1)/etc/config\' \
-    '\n\t$(INSTALL_CONF) $(CURDIR)/files/filebrowser.config $(1)/etc/config/filebrowser\' \
-    '\n\t$(INSTALL_DIR) $(1)/etc/init.d\' \
-    '\n\t$(INSTALL_BIN) $(CURDIR)/files/filebrowser.init $(1)/etc/init.d/filebrowser' \
-    ./feeds/packages/utils/filebrowser/Makefile
+sed -i 's/sbin/bin/g' ./feeds/packages/utils/filebrowser/Makefile
+sed -i '/\/usr\/bin\/filebrowser/a\\t$(INSTALL_DIR) $(1)/etc/config\n\t$(INSTALL_CONF) $(CURDIR)/files/filebrowser.config $(1)/etc/config/filebrowser\n\t$(INSTALL_DIR) $(1)/etc/init.d\n\t$(INSTALL_BIN) $(CURDIR)/files/filebrowser.init $(1)/etc/init.d/filebrowser' ./feeds/packages/utils/filebrowser/Makefile
 p "DiskMan"
 rm -rf ./feeds/luci/applications/luci-app-diskman
 cp -rf ${otherdir}/diskman/luci-app-diskman ./package/add/luci-app-diskman
