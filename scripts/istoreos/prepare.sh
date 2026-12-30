@@ -200,9 +200,9 @@ p "Filebrowser 文件管理器"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-filebrowser-go ./package/add/luci-app-filebrowser-go
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./packages/add/luci-app-filebrowser-go/Makefile
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/filebrowser ./package/add/filebrowser
-cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser/files ./feeds/packages/utils/filebrowser/
-sed -i 's/sbin/bin/g' ./feeds/packages/utils/filebrowser/Makefile
-sed -i '/\/usr\/bin\/filebrowser/a\\t$(INSTALL_DIR) $(1)/etc/config\n\t$(INSTALL_CONF) $(CURDIR)/files/filebrowser.config $(1)/etc/config/filebrowser\n\t$(INSTALL_DIR) $(1)/etc/init.d\n\t$(INSTALL_BIN) $(CURDIR)/files/filebrowser.init $(1)/etc/init.d/filebrowser' ./feeds/packages/utils/filebrowser/Makefile
+cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser/files ./package/add/filebrowser/
+sed -i 's/sbin/bin/g' ./package/add/filebrowser/Makefile
+sed -i '/\/usr\/bin\/filebrowser/a\\t$(INSTALL_DIR) $(1)/etc/config\n\t$(INSTALL_CONF) $(CURDIR)/files/filebrowser.config $(1)/etc/config/filebrowser\n\t$(INSTALL_DIR) $(1)/etc/init.d\n\t$(INSTALL_BIN) $(CURDIR)/files/filebrowser.init $(1)/etc/init.d/filebrowser' ./package/add/filebrowser/Makefile
 p "KMS 服务器"
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/{luci-app-vlmcsd,vlmcsd} ./package/add/
 
