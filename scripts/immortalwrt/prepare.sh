@@ -62,9 +62,14 @@ cd ${wrtdir}
 
 p "处理 feeds"
 ./scripts/feeds update -a
+# golang
+rm -rf ./feeds/packages/lang/golang
+cp -rf ${otherdir}/imm_pkg_ma/lang/golang ./feeds/packages/lang/golang
 ./scripts/feeds install -a
 
 
+p "卸载无法编译的包"
+./scripts/feeds uninstall luci-app-weechat dnsdist-full snort3 knot-resolver openappid || true
 p "luci-app-attendedsysupgrade"
 sed -i '/luci-app-attendedsysupgrade/d' ./feeds/luci/collections/luci-nginx/Makefile
 
@@ -124,9 +129,6 @@ p "NETKIT"
 sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_version}
 
 
-p "golang"
-rm -rf ./feeds/packages/lang/golang
-clone 27.x ${golang_repo} ./feeds/packages/lang/golang
 p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
@@ -150,16 +152,12 @@ p "MosDNS"
 rm -rf ./feeds/packages/net/{v2ray-geodata,mosdns}
 cp -rf ${otherdir}/openwrt-add/apps/luci-app-mosdns ./package/add/luci-app-mosdns
 cp -rf ${otherdir}/v2ray_geodata ./package/add/v2ray-geodata
-
 p "Podman"
 cp -rf ${otherdir}/podman ./package/luci-app-podman
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
 sed -i 's#admin/#&services/#g' ./package/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
 
-p "Nlbw 带宽监控"
-sed -i 's/services/network/g' ./feeds/luci/applications/luci-app-nlbwmon/root/usr/share/luci/menu.d/luci-app-nlbwmon.json
-sed -i 's/services/network/g' ./feeds/luci/applications/luci-app-nlbwmon/htdocs/luci-static/resources/view/nlbw/config.js
 p "Bandix 流量监控"
 cp -rf ${otherdir}/openwrt-add/apps/{openwrt-bandix,luci-app-bandix} ./package/add/
 p "Samba4 网络共享"
