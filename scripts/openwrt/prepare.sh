@@ -45,6 +45,7 @@ clone master ${immortalwrt_repo} ${otherdir}/imm_ma &
 clone master ${openwrt_pkg_repo} ${otherdir}/op_pkg_ma &
 clone master ${v2ray_geodata_repo} ${otherdir}/v2ray_geodata &
 clone main ${podman_repo} ${otherdir}/podman &
+clone openwrt-25.12 ${autocore_repo} ${otherdir}/autocore &
 clone master ${openwrt_add_repo} ${otherdir}/openwrt-add &
 clone main ${diskman_repo} ${otherdir}/diskman &
 clone main ${amlogic_repo} ${otherdir}/amlogic &
@@ -136,7 +137,7 @@ sed -i '/NETKIT/c\CONFIG_NETKIT=y' ./target/linux/generic/config-${current_versi
 
 
 p "Autocore"
-cp -rf ${otherdir}/imm_ma/package/emortal/autocore ./package/add/autocore
+cp -rf ${otherdir}/autocore ./package/add/autocore
 p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark

@@ -168,7 +168,6 @@ d '
     . set_env "momo_repo" "https://github.com/nikkinikki-org/OpenWrt-momo"
     . set_env "amlogic_repo" "https://github.com/ophub/luci-app-amlogic"
     . set_env "openwrt_add_repo" "https://github.com/QiuSimons/OpenWrt-Add"
-    . set_env "autocore_arm_repo" "https://github.com/sbwml/autocore-arm"
     . set_env "homeproxy_repo" "https://github.com/immortalwrt/homeproxy"
     . set_env "yaof_repo" "https://github.com/QiuSimons/YAOF"
     . set_env "podman_repo" "https://github.com/Zerogiven-OpenWRT-Packages/luci-app-podman"
@@ -176,6 +175,7 @@ d '
     . set_env "node_repo" "https://github.com/sbwml/feeds_packages_lang_node-prebuilt"
     . set_env "golang_repo" "https://github.com/sbwml/packages_lang_golang"
     . set_env "diskman_repo" "https://github.com/sbwml/luci-app-diskman"
+    . set_env "autocore_repo" "https://github.com/MinimaxFlora/autocore"
 '
 
 p "复制仓库到容器内 ${ffdir}"

@@ -39,7 +39,7 @@ clone master ${immortalwrt_luci_repo} ${otherdir}/imm_luci_ma &
 clone master ${immortalwrt_pkg_repo} ${otherdir}/imm_pkg_ma &
 clone master ${openwrt_pkg_repo} ${otherdir}/op_pkg_ma &
 clone main ${podman_repo} ${otherdir}/podman &
-clone openwrt-24.10 ${autocore_arm_repo} ${otherdir}/autocore-arm &
+clone openwrt-25.12 ${autocore_repo} ${otherdir}/autocore &
 clone master ${openwrt_add_repo} ${otherdir}/openwrt-add &
 clone master ${v2ray_geodata_repo} ${otherdir}/v2ray_geodata &
 wait && sync
@@ -155,7 +155,7 @@ p "rust"
 rm -rf ./feeds/packages/lang/rust
 clone main ${rust_repo} ./feeds/packages/lang/rust
 p "Autocore"
-cp -rf ${otherdir}/autocore-arm ./package/add/autocore
+cp -rf ${otherdir}/autocore ./package/add/autocore
 p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
