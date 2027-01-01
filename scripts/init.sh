@@ -175,7 +175,7 @@ d '
     . set_env "node_repo" "https://github.com/sbwml/feeds_packages_lang_node-prebuilt"
     . set_env "golang_repo" "https://github.com/sbwml/packages_lang_golang"
     . set_env "diskman_repo" "https://github.com/sbwml/luci-app-diskman"
-    . set_env "autocore_repo" "https://github.com/MinimaxFlora/autocore"
+    . set_env "autocore_repo" "https://github.com/sbwml/autocore-arm"
 '
 
 p "复制仓库到容器内 ${ffdir}"
