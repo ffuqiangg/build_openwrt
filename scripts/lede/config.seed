@@ -17,7 +17,6 @@ CONFIG_BUILD_LOG_DIR="./logs"
 CONFIG_PACKAGE_autocore-arm=y
 CONFIG_PACKAGE_bash=y
 CONFIG_PACKAGE_bsdtar=y
-CONFIG_PACKAGE_cfdisk=y
 CONFIG_PACKAGE_coremark=y
 CONFIG_PACKAGE_coreutils=y
 CONFIG_PACKAGE_curl=y
