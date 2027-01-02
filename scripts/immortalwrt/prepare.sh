@@ -45,6 +45,7 @@ clone master ${v2ray_geodata_repo} ${otherdir}/v2ray_geodata &
 clone main ${amlogic_repo} ${otherdir}/amlogic &
 clone main ${podman_repo} ${otherdir}/podman &
 clone master ${openwrt_add_repo} ${otherdir}/openwrt-add &
+clone main ${diskman_repo} ${otherdir}/diskman &
 wait && sync
 
 p "一些调整"
@@ -156,10 +157,13 @@ rm -rf ./feeds/packages/net/{v2ray-geodata,mosdns}
 cp -rf ${otherdir}/openwrt-add/apps/luci-app-mosdns ./package/add/luci-app-mosdns
 cp -rf ${otherdir}/v2ray_geodata ./package/add/v2ray-geodata
 p "Podman"
-cp -rf ${otherdir}/podman ./package/luci-app-podman
-sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
-sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
-sed -i 's#admin/#&services/#g' ./package/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
+cp -rf ${otherdir}/podman ./package/add/luci-app-podman
+sed -i 's#admin/#&services/#g' ./package/add/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
+sed -i 's#admin/#&services/#g' ./package/add/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
+sed -i 's#admin/#&services/#g' ./package/add/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
+p "DiskMan"
+rm -rf ./feeds/luci/applications/luci-app-diskman
+cp -rf ${otherdir}/diskman/luci-app-diskman ./feeds/luci/applications/luci-app-diskman
 
 p "Bandix 流量监控"
 cp -rf ${otherdir}/openwrt-add/apps/{openwrt-bandix,luci-app-bandix} ./package/add/

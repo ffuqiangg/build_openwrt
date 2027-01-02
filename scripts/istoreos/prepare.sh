@@ -39,9 +39,9 @@ clone master ${immortalwrt_luci_repo} ${otherdir}/imm_luci_ma &
 clone master ${immortalwrt_pkg_repo} ${otherdir}/imm_pkg_ma &
 clone master ${openwrt_pkg_repo} ${otherdir}/op_pkg_ma &
 clone main ${podman_repo} ${otherdir}/podman &
-clone openwrt-25.12 ${autocore_repo} ${otherdir}/autocore &
 clone master ${openwrt_add_repo} ${otherdir}/openwrt-add &
 clone master ${v2ray_geodata_repo} ${otherdir}/v2ray_geodata &
+clone main ${diskman_repo} ${otherdir}/diskman &
 wait && sync
 
 p "一些调整"
@@ -184,13 +184,12 @@ cp -rf ${otherdir}/openwrt-add/apps/luci-app-mosdns ./package/add/luci-app-mosdn
 cp -rf ${otherdir}/v2ray_geodata ./package/add/v2ray-geodata
 
 p "Podman"
-cp -rf ${otherdir}/podman ./package/luci-app-podman
-sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
-sed -i 's#admin/#&services/#g' ./package/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
-sed -i 's#admin/#&services/#g' ./package/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
-p "Diskman 磁盘管理"
-cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-diskman ./package/add/luci-app-diskman
-sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-diskman/Makefile
+cp -rf ${otherdir}/podman ./package/add/luci-app-podman
+sed -i 's#admin/#&services/#g' ./package/add/luci-app-podman/htdocs/luci-static/resources/podman/model/{Pod.js,Image.js,Model.js,Container.js}
+sed -i 's#admin/#&services/#g' ./package/add/luci-app-podman/htdocs/luci-static/resources/view/podman/{overview.js,container.js,pod.js,pod-tab/info.js}
+sed -i 's#admin/#&services/#g' ./package/add/luci-app-podman/root/usr/share/luci/menu.d/luci-app-podman.json
+p "DiskMan"
+cp -rf ${otherdir}/diskman/luci-app-diskman ./package/add/luci-app-diskman
 
 p "Cpufreq"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-cpufreq ./package/add/luci-app-cpufreq
