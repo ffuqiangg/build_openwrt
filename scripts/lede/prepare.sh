@@ -51,10 +51,15 @@ sed -i 's/Os/O2/g' ${wrtdir}/include/target.mk
 p "禁用 WIFI"
 sed -i "s/disabled='0'/disabled='1'/g" ${wrtdir}/package/kernel/mac80211/files/lib/wifi/mac80211.sh
 p "调整默认包"
-sed -i 's/luci-proto-ipv6/& luci-app-upnp/' ${wrtdir}/include/target.mk
-sed -i '/luci-app-ddns/d' ${wrtdir}/include/target.mk
-sed -i 's/luci-app-filetransfer luci-app-vsftpd luci-app-ssr-plus //' ${wrtdir}/include/target.mk
-sed -i 's/luci-app-accesscontrol luci-app-nlbwmon luci-app-turboacc luci-app-wol //' ${wrtdir}/include/target.mk
+sed -e 's/dnsmasq-full/dnsmasq/' -e 's/iptables //' -e 's/ip6tables libip6tc kmod-ipt-nat6 //' \
+    -e 's/kmod-nf-nathelper kmod-nf-nathelper-extra kmod-ipt-raw //' \
+    -e 's/iptables-mod-tproxy iptables-mod-extra ipset //' \
+    -e 's/ddns-scripts_aliyun ddns-scripts_dnspod luci-app-ddns //' \
+    -e 's/luci-app-autoreboot luci-theme-design luci-app-design-config //' \
+    -e 's/luci-app-filetransfer luci-app-vsftpd luci-app-ssr-plus //' \
+    -e 's/luci-app-accesscontrol luci-app-nlbwmon luci-app-turboacc luci-app-wol //' \
+    -e 's/kmod-sched-core kmod-sched-bpf //' \
+    -i ${wrtdir}/include/target.mk
 p "修复温度显示"
 sed -i '/CONFIG_SENSORS_ARM_SCPI/c\CONFIG_SENSORS_ARM_SCPI=y' ${wrtdir}/target/linux/amlogic/mesongx/config-6.18
 
