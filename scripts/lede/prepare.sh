@@ -50,9 +50,11 @@ p "编译优化"
 sed -i 's/Os/O2/g' ${wrtdir}/include/target.mk
 p "禁用 WIFI"
 sed -i "s/disabled='0'/disabled='1'/g" ${wrtdir}/package/kernel/mac80211/files/lib/wifi/mac80211.sh
-p "luci-theme-design & turboacc"
-sed -i 's/luci-theme-design luci-app-design-config //' ${wrtdir}/include/target.mk
-sed -i 's/luci-app-turboacc //' ${wrtdir}/include/target.mk
+p "调整默认包"
+sed -i 's/luci-proto-ipv6/& luci-app-upnp/' ${wrtdir}/include/target.mk
+sed -i '/luci-app-ddns/d' ${wrtdir}/include/target.mk
+sed -i 's/luci-app-filetransfer luci-app-vsftpd luci-app-ssr-plus //' ${wrtdir}/include/target.mk
+sed -i 's/luci-app-accesscontrol luci-app-nlbwmon luci-app-turboacc luci-app-wol //' ${wrtdir}/include/target.mk
 p "修复温度显示"
 sed -i '/CONFIG_SENSORS_ARM_SCPI/c\CONFIG_SENSORS_ARM_SCPI=y' ${wrtdir}/target/linux/amlogic/mesongx/config-6.18
 
@@ -180,6 +182,10 @@ cp -rf ${otherdir}/openwrt_pkg_25/net/aardvark-dns ./package/add/aardvark-dns
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/aardvark-dns/Makefile
 cp -rf ${otherdir}/openwrt_pkg_25/net/netavark ./package/add/netavark
 sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/packages|g' ./package/add/netavark/Makefile
+rm -rf ./feeds/packages/utils/conmon
+cp -rf ${otherdir}/openwrt_pkg_25/utils/conmon ./feeds/packages/utils/conmon
+rm -rf ./feeds/packages/utils/catatonit
+cp -rf ${otherdir}/openwrt_pkg_25/utils/catatonit ./feeds/packages/utils/catatonit
 
 p "Filebrowser 文件管理器"
 rm -rf ./feeds/luci/applications/luci-app-filebrowser-go ./feeds/packages/utils/filebrowser
