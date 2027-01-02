@@ -85,7 +85,7 @@ cp -rf ${otherdir}/op_pkg_ma/lang/golang ./feeds/packages/lang/golang
 p "规范 Makefile 版本号"
 sed -i 's/PKG_RELEASE:=\$(AUTORELEASE)/PKG_RELEASE:=1/' ./package/boot/uboot-amlogic-prebuilt/Makefile
 p "卸载无法编译的包"
-./scripts/feeds uninstall luci-app-weechat libcurl-gnutls dnsdist snort3 knot-resolver openappid || true
+./scripts/feeds uninstall luci-app-weechat dnsdist snort3 knot-resolver openappid || true
 
 
 p "应用自定义修改"
@@ -198,7 +198,7 @@ sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-cpufreq/Makef
 cp -rf ${otherdir}/immortalwrt/package/emortal/cpufreq ./package/add/cpufreq
 p "Filebrowser 文件管理器"
 cp -rf ${otherdir}/imm_luci_ma/applications/luci-app-filebrowser-go ./package/add/luci-app-filebrowser-go
-sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./packages/add/luci-app-filebrowser-go/Makefile
+sed -i 's|\.\./\.\.|$(TOPDIR)/feeds/luci|g' ./package/add/luci-app-filebrowser-go/Makefile
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/filebrowser ./package/add/filebrowser
 cp -rf ${otherdir}/imm_pkg_ma/utils/filebrowser/files ./package/add/filebrowser/
 sed -i 's/sbin/bin/g' ./package/add/filebrowser/Makefile
