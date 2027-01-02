@@ -141,9 +141,9 @@ sed -i '/services/d' ./package/lean/default-settings/files/zzz-default-settings
 sed -i 's/+luci-compat //' ./package/lean/default-settings/Makefile
 
 
-p "rust"
-rm -rf ./feeds/packages/lang/rust
-clone main ${rust_repo} ./feeds/packages/lang/rust
+# p "rust"
+# rm -rf ./feeds/packages/lang/rust
+# clone main ${rust_repo} ./feeds/packages/lang/rust
 p "Coremark"
 rm -rf ./feeds/packages/utils/coremark
 cp -rf ${otherdir}/openwrt-add/legacy/openwrt_pkgs/coremark ./feeds/packages/utils/coremark
